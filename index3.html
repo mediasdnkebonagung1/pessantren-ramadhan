@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Ramadhan - SDN Kebonagung 1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%); }
+    .card-gradient { background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); }
+    .gold-accent { color: #d4af37; }
+    .gold-bg { background: linear-gradient(135deg, #d4af37 0%, #b8972e 100%); }
+    .mosque-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 5 L35 15 L30 12 L25 15 Z' fill='%23d4af3720'/%3E%3Ccircle cx='30' cy='25' r='3' fill='none' stroke='%23d4af3715' stroke-width='1'/%3E%3C/svg%3E");
+    }
+    .star-decoration::before {
+      content: '✦';
+      position: absolute;
+      color: #d4af37;
+      opacity: 0.3;
+      font-size: 1.5rem;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .twinkle { animation: twinkle 2s ease-in-out infinite; }
+    .nav-btn { transition: all 0.3s ease; }
+    .nav-btn:hover { transform: translateY(-2px); }
+    .nav-btn.active { 
+      background: linear-gradient(135deg, #d4af37 0%, #b8972e 100%);
+      color: #0d1b2a;
+    }
+    .content-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .content-card:hover {
+      border-color: #d4af37;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+    .quiz-option {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .quiz-option:hover:not(.selected):not(.correct):not(.wrong) {
+      background: #fef3c7;
+      border-color: #d4af37;
+    }
+    .quiz-option.selected { background: #dbeafe; border-color: #3b82f6; }
+    .quiz-option.correct { background: #dcfce7; border-color: #22c55e; }
+    .quiz-option.wrong { background: #fee2e2; border-color: #ef4444; }
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px; }
+    .game-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .game-card:hover { transform: scale(1.05); }
+    .game-card.flipped { transform: rotateY(180deg); }
+    .game-card.matched { opacity: 0.5; pointer-events: none; }
+    .progress-bar { transition: width 0.5s ease; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full gradient-bg mosque-pattern overflow-auto">
+  <div id="app" class="min-h-full w-full">
+   <!-- Header -->
+   <header class="sticky top-0 z-50 bg-gradient-to-r from-[#0d1b2a] to-[#1e3a5f] shadow-lg border-b border-[#d4af37]/30">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 gold-bg rounded-full flex items-center justify-center float-animation">
+        <span class="text-2xl">🌙</span>
+       </div>
+       <div>
+        <h1 id="app-title" class="text-xl md:text-2xl font-bold text-white">Materi Ramadhan</h1>
+        <p id="school-name" class="text-sm gold-accent">SDN Kebonagung 1</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-2">
+       <span class="text-2xl twinkle">⭐</span> <span id="total-score" class="text-white font-bold text-lg">0</span>
+      </div>
+     </div>
+    </div>
+   </header><!-- Navigation -->
+   <nav class="sticky top-[76px] z-40 bg-[#0d1b2a]/95 backdrop-blur-sm border-b border-[#d4af37]/20">
+    <div class="max-w-6xl mx-auto px-4 py-2">
+     <div class="flex gap-2 overflow-x-auto pb-1">
+      <button onclick="showSection('home')" class="nav-btn active px-4 py-2 rounded-full text-white text-sm font-semibold whitespace-nowrap flex items-center gap-2" data-section="home"> <i data-lucide="home" class="w-4 h-4"></i> Beranda </button> <button onclick="showSection('materi')" class="nav-btn px-4 py-2 rounded-full text-white text-sm font-semibold whitespace-nowrap flex items-center gap-2" data-section="materi"> <i data-lucide="book-open" class="w-4 h-4"></i> Materi </button> <button onclick="showSection('video')" class="nav-btn px-4 py-2 rounded-full text-white text-sm font-semibold whitespace-nowrap flex items-center gap-2" data-section="video"> <i data-lucide="play-circle" class="w-4 h-4"></i> Video </button> <button onclick="showSection('game')" class="nav-btn px-4 py-2 rounded-full text-white text-sm font-semibold whitespace-nowrap flex items-center gap-2" data-section="game"> <i data-lucide="gamepad-2" class="w-4 h-4"></i> Game </button> <button onclick="showSection('lkpd')" class="nav-btn px-4 py-2 rounded-full text-white text-sm font-semibold whitespace-nowrap flex items-center gap-2" data-section="lkpd"> <i data-lucide="clipboard-list" class="w-4 h-4"></i> LKPD </button>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Home Section -->
+    <section id="section-home" class="section-content">
+     <div class="card-gradient rounded-2xl p-6 md:p-8 shadow-xl text-center">
+      <div class="text-6xl mb-4 float-animation">
+       🕌
+      </div>
+      <h2 class="text-2xl md:text-3xl font-bold text-[#1e3a5f] mb-3">Selamat Datang!</h2>
+      <p id="welcome-text" class="text-gray-600 text-lg mb-6">Mari belajar tentang keindahan bulan Ramadhan bersama-sama</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+       <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl">
+        <div class="text-3xl mb-2">
+         📖
+        </div>
+        <p class="font-semibold text-[#1e3a5f]">Materi Lengkap</p>
+       </div>
+       <div class="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-xl">
+        <div class="text-3xl mb-2">
+         🎬
+        </div>
+        <p class="font-semibold text-[#1e3a5f]">Video Menarik</p>
+       </div>
+       <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-xl">
+        <div class="text-3xl mb-2">
+         🎮
+        </div>
+        <p class="font-semibold text-[#1e3a5f]">Game Edukatif</p>
+       </div>
+       <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-xl">
+        <div class="text-3xl mb-2">
+         📝
+        </div>
+        <p class="font-semibold text-[#1e3a5f]">LKPD Interaktif</p>
+       </div>
+      </div>
+      <div class="mt-8 p-4 bg-gradient-to-r from-[#d4af37]/10 to-[#d4af37]/5 rounded-xl border border-[#d4af37]/30">
+       <p class="text-[#1e3a5f] font-semibold">💡 Tips: Pelajari materi, tonton video, mainkan game, lalu kerjakan LKPD untuk mendapatkan skor!</p>
+      </div>
+     </div>
+    </section><!-- Materi Section -->
+    <section id="section-materi" class="section-content hidden">
+     <div class="space-y-6">
+      <!-- Pengertian Ramadhan -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">🌙</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Pengertian Ramadhan</h3>
+       </div>
+       <p class="text-gray-700 leading-relaxed mb-4"><strong>Ramadhan</strong> adalah bulan kesembilan dalam kalender Hijriyah (Islam). Bulan ini sangat istimewa karena di bulan inilah Al-Quran diturunkan kepada Nabi Muhammad SAW. Umat Islam diwajibkan untuk berpuasa selama bulan Ramadhan.</p>
+       <div class="bg-blue-50 p-4 rounded-xl">
+        <p class="text-blue-800 font-semibold">📌 Fakta Menarik:</p>
+        <p class="text-blue-700">Kata "Ramadhan" berasal dari bahasa Arab "ramida" yang berarti panas terik atau kekeringan.</p>
+       </div>
+      </div><!-- Rukun Puasa -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">✨</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Rukun Puasa</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-green-50 p-4 rounded-xl">
+         <p class="font-bold text-green-800 mb-2">1. Niat</p>
+         <p class="text-green-700">Berniat di malam hari sebelum fajar untuk berpuasa esok harinya.</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-xl">
+         <p class="font-bold text-green-800 mb-2">2. Menahan Diri</p>
+         <p class="text-green-700">Menahan diri dari makan, minum, dan hal-hal yang membatalkan puasa dari terbit fajar hingga terbenam matahari.</p>
+        </div>
+       </div>
+      </div><!-- Hal yang Membatalkan Puasa -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">⚠️</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Hal yang Membatalkan Puasa</h3>
+       </div>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-red-50 p-3 rounded-xl text-center">
+         <span class="text-2xl">🍽️</span>
+         <p class="text-red-700 text-sm font-semibold mt-1">Makan Sengaja</p>
+        </div>
+        <div class="bg-red-50 p-3 rounded-xl text-center">
+         <span class="text-2xl">🥤</span>
+         <p class="text-red-700 text-sm font-semibold mt-1">Minum Sengaja</p>
+        </div>
+        <div class="bg-red-50 p-3 rounded-xl text-center">
+         <span class="text-2xl">🤮</span>
+         <p class="text-red-700 text-sm font-semibold mt-1">Muntah Sengaja</p>
+        </div>
+        <div class="bg-red-50 p-3 rounded-xl text-center">
+         <span class="text-2xl">😤</span>
+         <p class="text-red-700 text-sm font-semibold mt-1">Hilang Akal</p>
+        </div>
+       </div>
+      </div><!-- Keutamaan Ramadhan -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">🏆</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Keutamaan Bulan Ramadhan</h3>
+       </div>
+       <div class="space-y-3">
+        <div class="flex items-start gap-3 bg-yellow-50 p-3 rounded-xl">
+         <span class="text-xl">1️⃣</span>
+         <p class="text-yellow-800">Pahala ibadah dilipatgandakan</p>
+        </div>
+        <div class="flex items-start gap-3 bg-yellow-50 p-3 rounded-xl">
+         <span class="text-xl">2️⃣</span>
+         <p class="text-yellow-800">Pintu surga dibuka, pintu neraka ditutup</p>
+        </div>
+        <div class="flex items-start gap-3 bg-yellow-50 p-3 rounded-xl">
+         <span class="text-xl">3️⃣</span>
+         <p class="text-yellow-800">Setan-setan dibelenggu</p>
+        </div>
+        <div class="flex items-start gap-3 bg-yellow-50 p-3 rounded-xl">
+         <span class="text-xl">4️⃣</span>
+         <p class="text-yellow-800">Terdapat malam Lailatul Qadar yang lebih baik dari 1000 bulan</p>
+        </div>
+        <div class="flex items-start gap-3 bg-yellow-50 p-3 rounded-xl">
+         <span class="text-xl">5️⃣</span>
+         <p class="text-yellow-800">Doa orang yang berpuasa akan dikabulkan</p>
+        </div>
+       </div>
+      </div><!-- Sunah Puasa -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">💫</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Sunah-Sunah Puasa</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+         <div class="flex items-center gap-2 bg-purple-50 p-3 rounded-xl">
+          <span>🌅</span>
+          <p class="text-purple-800">Makan sahur</p>
+         </div>
+         <div class="flex items-center gap-2 bg-purple-50 p-3 rounded-xl">
+          <span>⏰</span>
+          <p class="text-purple-800">Mengakhirkan sahur</p>
+         </div>
+         <div class="flex items-center gap-2 bg-purple-50 p-3 rounded-xl">
+          <span>🌙</span>
+          <p class="text-purple-800">Menyegerakan berbuka</p>
+         </div>
+        </div>
+        <div class="space-y-2">
+         <div class="flex items-center gap-2 bg-purple-50 p-3 rounded-xl">
+          <span>🍇</span>
+          <p class="text-purple-800">Berbuka dengan kurma</p>
+         </div>
+         <div class="flex items-center gap-2 bg-purple-50 p-3 rounded-xl">
+          <span>🤲</span>
+          <p class="text-purple-800">Berdoa saat berbuka</p>
+         </div>
+         <div class="flex items-center gap-2 bg-purple-50 p-3 rounded-xl">
+          <span>🍽️</span>
+          <p class="text-purple-800">Memberi makan orang berbuka</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Manfaat Puasa Ramadhan -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">❤️</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Manfaat Puasa Ramadhan</h3>
+       </div>
+       <div class="space-y-3">
+        <div class="flex items-start gap-3 bg-cyan-50 p-4 rounded-xl"><span class="text-2xl">🧠</span>
+         <div>
+          <p class="font-bold text-cyan-800">Melatih Kesabaran</p>
+          <p class="text-cyan-700 text-sm">Puasa mengajarkan kita untuk bersabar menahan lapar dan haus sepanjang hari.</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3 bg-cyan-50 p-4 rounded-xl"><span class="text-2xl">🤝</span>
+         <div>
+          <p class="font-bold text-cyan-800">Meningkatkan Empati</p>
+          <p class="text-cyan-700 text-sm">Merasakan lapar membuat kita lebih peka terhadap orang-orang yang kurang beruntung.</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3 bg-cyan-50 p-4 rounded-xl"><span class="text-2xl">💪</span>
+         <div>
+          <p class="font-bold text-cyan-800">Menyehatkan Tubuh</p>
+          <p class="text-cyan-700 text-sm">Puasa membantu tubuh membersihkan toksin dan memberikan waktu istirahat bagi sistem pencernaan.</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3 bg-cyan-50 p-4 rounded-xl"><span class="text-2xl">🎯</span>
+         <div>
+          <p class="font-bold text-cyan-800">Meningkatkan Fokus Spiritual</p>
+          <p class="text-cyan-700 text-sm">Puasa membantu kita fokus pada ibadah, membaca Al-Quran, dan mendekatkan diri kepada Allah.</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Berkah dan Kemuliaan Ramadhan -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">✨</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Berkah dan Kemuliaan Ramadhan</h3>
+       </div>
+       <div class="space-y-4">
+        <div class="bg-indigo-50 p-4 rounded-xl border-l-4 border-indigo-500">
+         <p class="font-bold text-indigo-800 mb-2">📖 Al-Quran Diturunkan</p>
+         <p class="text-indigo-700">Al-Quran sebagai panduan hidup umat Islam pertama kali diturunkan kepada Nabi Muhammad SAW di malam Lailatul Qadar pada bulan Ramadhan.</p>
+        </div>
+        <div class="bg-indigo-50 p-4 rounded-xl border-l-4 border-indigo-500">
+         <p class="font-bold text-indigo-800 mb-2">🌟 Lailatul Qadar</p>
+         <p class="text-indigo-700">Malam Lailatul Qadar adalah malam penuh berkah. Ibadah di malam ini lebih baik dari ibadah 1000 bulan. Biasanya jatuh pada 10 hari terakhir Ramadhan.</p>
+        </div>
+        <div class="bg-indigo-50 p-4 rounded-xl border-l-4 border-indigo-500">
+         <p class="font-bold text-indigo-800 mb-2">⛓️ Setan Dibelenggu</p>
+         <p class="text-indigo-700">Pada bulan Ramadhan, pintu neraka ditutup dan setan-setan dibelenggu, sehingga memudahkan kita untuk melakukan kebaikan.</p>
+        </div>
+        <div class="bg-indigo-50 p-4 rounded-xl border-l-4 border-indigo-500">
+         <p class="font-bold text-indigo-800 mb-2">🙏 Doa Dikabulkan</p>
+         <p class="text-indigo-700">Doa orang yang berpuasa di saat berbuka tidak akan ditolak. Allah memberikan perhatian khusus terhadap doa umat puasa.</p>
+        </div>
+       </div>
+      </div><!-- Etika dan Adab Puasa -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">🕋️</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Etika dan Adab Puasa</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="space-y-3">
+         <div class="bg-orange-50 p-4 rounded-xl">
+          <p class="font-bold text-orange-800 mb-2">✅ Hal yang Boleh Dilakukan</p>
+          <ul class="text-orange-700 text-sm space-y-1">
+           <li>• Berdo'a memohon berkah</li>
+           <li>• Membaca dan menghafal Al-Quran</li>
+           <li>• Bersedekah kepada yang membutuhkan</li>
+           <li>• Berbicara dengan lembut dan santun</li>
+           <li>• Melakukan pekerjaan sehari-hari</li>
+          </ul>
+         </div>
+        </div>
+        <div class="space-y-3">
+         <div class="bg-red-50 p-4 rounded-xl">
+          <p class="font-bold text-red-800 mb-2">❌ Hal yang Harus Dihindari</p>
+          <ul class="text-red-700 text-sm space-y-1">
+           <li>• Menggunjing atau membicarakan aib orang</li>
+           <li>• Berbohong atau berkhianat</li>
+           <li>• Mendengarkan hal-hal yang haram</li>
+           <li>• Berselisih atau bertengkar</li>
+           <li>• Berbuat dzalim kepada orang lain</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div><!-- Menu Berbuka Puasa -->
+      <div class="content-card card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+         <span class="text-2xl">🍲</span>
+        </div>
+        <h3 class="text-xl font-bold text-[#1e3a5f]">Menu Tradisional Berbuka Puasa</h3>
+       </div>
+       <p class="text-gray-700 mb-4">Berbuka puasa adalah momen istimewa untuk merayakan usaha berpuasa dengan hidangan lezat:</p>
+       <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="flex items-center gap-2 bg-amber-50 p-3 rounded-xl">
+         <span class="text-2xl">🍇</span>
+         <p class="text-amber-800 font-semibold">Kurma</p>
+        </div>
+        <div class="flex items-center gap-2 bg-amber-50 p-3 rounded-xl">
+         <span class="text-2xl">🥤</span>
+         <p class="text-amber-800 font-semibold">Air Putih</p>
+        </div>
+        <div class="flex items-center gap-2 bg-amber-50 p-3 rounded-xl">
+         <span class="text-2xl">🍜</span>
+         <p class="text-amber-800 font-semibold">Sup</p>
+        </div>
+        <div class="flex items-center gap-2 bg-amber-50 p-3 rounded-xl">
+         <span class="text-2xl">🥗</span>
+         <p class="text-amber-800 font-semibold">Salad</p>
+        </div>
+        <div class="flex items-center gap-2 bg-amber-50 p-3 rounded-xl">
+         <span class="text-2xl">🍪</span>
+         <p class="text-amber-800 font-semibold">Kue</p>
+        </div>
+        <div class="flex items-center gap-2 bg-amber-50 p-3 rounded-xl">
+         <span class="text-2xl">🍚</span>
+         <p class="text-amber-800 font-semibold">Nasi Lauk</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Video Section -->
+    <section id="section-video" class="section-content hidden">
+     <div class="space-y-6">
+      <div class="card-gradient rounded-2xl p-6 shadow-xl">
+       <h3 class="text-xl font-bold text-[#1e3a5f] mb-4 flex items-center gap-2"><i data-lucide="play-circle" class="w-6 h-6 text-[#d4af37]"></i> Video Pembelajaran Ramadhan</h3>
+       <div class="space-y-6">
+        <!-- Video 1 -->
+        <div class="bg-gray-50 rounded-xl p-4">
+         <h4 class="font-semibold text-[#1e3a5f] mb-3">📺 Mengenal Bulan Ramadhan</h4>
+         <div class="video-container shadow-lg">
+        <a href="https://www.youtube.com/watch?v=EfQSStPrZWQ" target="_blank" rel="noopener noreferrer" class="w-50 h-100 rounded-full bg-red-600 flex items-center justify-center text-xl hover:bg-red-500 transition-colors"> ▶️ </a>
+         </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Game Section -->
+    <section id="section-game" class="section-content hidden">
+     <div class="space-y-6">
+      <!-- Memory Game -->
+      <div class="card-gradient rounded-2xl p-6 shadow-xl">
+       <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-[#1e3a5f] flex items-center gap-2"><i data-lucide="gamepad-2" class="w-6 h-6 text-[#d4af37]"></i> Game Mencocokkan Kartu</h3><button onclick="resetGame()" class="px-4 py-2 bg-[#1e3a5f] text-white rounded-lg hover:bg-[#2d4a6f] transition flex items-center gap-2"> <i data-lucide="refresh-cw" class="w-4 h-4"></i> Reset </button>
+       </div>
+       <div class="flex items-center justify-between mb-4 bg-gray-100 p-3 rounded-xl">
+        <div class="flex items-center gap-4">
+         <span class="text-[#1e3a5f] font-semibold">Langkah: <span id="game-moves">0</span></span> <span class="text-[#1e3a5f] font-semibold">Pasangan: <span id="game-pairs">0</span>/6</span>
+        </div>
+        <div id="game-status" class="font-bold text-green-600 hidden">
+         🎉 Selamat!
+        </div>
+       </div>
+       <div id="memory-game" class="grid grid-cols-3 md:grid-cols-4 gap-3">
+        <!-- Cards will be generated by JavaScript -->
+       </div>
+       <div class="mt-4 p-4 bg-blue-50 rounded-xl">
+        <p class="text-blue-800">💡 <strong>Cara Bermain:</strong> Klik dua kartu untuk mencari pasangannya. Temukan semua pasangan untuk menang!</p>
+       </div>
+      </div><!-- Quiz Game -->
+      <div class="card-gradient rounded-2xl p-6 shadow-xl">
+       <h3 class="text-xl font-bold text-[#1e3a5f] mb-4 flex items-center gap-2"><i data-lucide="help-circle" class="w-6 h-6 text-[#d4af37]"></i> Kuis Cepat Ramadhan</h3>
+       <div id="quiz-container">
+        <div class="mb-4">
+         <div class="flex justify-between text-sm text-gray-600 mb-2">
+          <span>Pertanyaan <span id="quiz-current">1</span>/5</span> <span>Skor: <span id="quiz-score">0</span></span>
+         </div>
+         <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div id="quiz-progress" class="h-full gold-bg progress-bar" style="width: 20%"></div>
+         </div>
+        </div>
+        <div id="quiz-question" class="text-lg font-semibold text-[#1e3a5f] mb-4 p-4 bg-gray-50 rounded-xl"></div>
+        <div id="quiz-options" class="space-y-3"></div>
+        <div id="quiz-feedback" class="mt-4 p-4 rounded-xl hidden"></div><button id="quiz-next" onclick="nextQuestion()" class="mt-4 w-full py-3 gold-bg text-[#0d1b2a] font-bold rounded-xl hover:opacity-90 transition hidden"> Pertanyaan Berikutnya → </button> <button id="quiz-restart" onclick="restartQuiz()" class="mt-4 w-full py-3 bg-[#1e3a5f] text-white font-bold rounded-xl hover:bg-[#2d4a6f] transition hidden"> 🔄 Main Lagi </button>
+       </div>
+      </div>
+     </div>
+    </section><!-- LKPD Section -->
+    <section id="section-lkpd" class="section-content hidden">
+     <div class="space-y-6">
+      <div class="card-gradient rounded-2xl p-6 shadow-xl">
+       <h3 class="text-xl font-bold text-[#1e3a5f] mb-4 flex items-center gap-2"><i data-lucide="clipboard-list" class="w-6 h-6 text-[#d4af37]"></i> Lembar Kerja Peserta Didik (LKPD)</h3>
+       <div class="bg-gradient-to-r from-[#d4af37]/10 to-[#d4af37]/5 p-4 rounded-xl border border-[#d4af37]/30 mb-6">
+        <p class="text-[#1e3a5f] font-semibold">📝 Petunjuk: Jawab semua pertanyaan di bawah ini. Klik "Simpan Jawaban" untuk menyimpan pekerjaanmu!</p>
+       </div>
+       <form id="lkpd-form" class="space-y-6">
+        <!-- Soal 1 -->
+        <div class="bg-gray-50 p-4 rounded-xl">
+         <label class="block font-semibold text-[#1e3a5f] mb-2"> 1. Ramadhan adalah bulan ke berapa dalam kalender Hijriyah? </label> <input type="text" id="lkpd-1" class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-[#d4af37] focus:outline-none transition" placeholder="Tulis jawabanmu di sini...">
+        </div><!-- Soal 2 -->
+        <div class="bg-gray-50 p-4 rounded-xl">
+         <label class="block font-semibold text-[#1e3a5f] mb-2"> 2. Sebutkan 2 rukun puasa! </label> <textarea id="lkpd-2" rows="3" class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-[#d4af37] focus:outline-none transition resize-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div><!-- Soal 3 -->
+        <div class="bg-gray-50 p-4 rounded-xl">
+         <label class="block font-semibold text-[#1e3a5f] mb-2"> 3. Sebutkan 3 hal yang membatalkan puasa! </label> <textarea id="lkpd-3" rows="3" class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-[#d4af37] focus:outline-none transition resize-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div><!-- Soal 4 -->
+        <div class="bg-gray-50 p-4 rounded-xl">
+         <label class="block font-semibold text-[#1e3a5f] mb-2"> 4. Apa yang dimaksud dengan malam Lailatul Qadar? </label> <textarea id="lkpd-4" rows="3" class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-[#d4af37] focus:outline-none transition resize-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div><!-- Soal 5 -->
+        <div class="bg-gray-50 p-4 rounded-xl">
+         <label class="block font-semibold text-[#1e3a5f] mb-2"> 5. Sebutkan 3 sunah puasa yang kamu ketahui! </label> <textarea id="lkpd-5" rows="3" class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-[#d4af37] focus:outline-none transition resize-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div><!-- Soal 6 - Refleksi -->
+        <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-4 rounded-xl border border-purple-200">
+         <label class="block font-semibold text-[#1e3a5f] mb-2"> 6. 🌟 Refleksi: Apa yang akan kamu lakukan untuk menyambut bulan Ramadhan? </label> <textarea id="lkpd-6" rows="4" class="w-full p-3 border-2 border-gray-200 rounded-xl focus:border-[#d4af37] focus:outline-none transition resize-none" placeholder="Ceritakan rencanamu..."></textarea>
+        </div>
+        <div class="flex gap-3">
+         <button type="submit" id="lkpd-submit" class="flex-1 py-3 gold-bg text-[#0d1b2a] font-bold rounded-xl hover:opacity-90 transition flex items-center justify-center gap-2"> <i data-lucide="save" class="w-5 h-5"></i> Simpan Jawaban </button> <button type="button" onclick="clearLKPD()" class="px-6 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition"> Hapus </button>
+        </div>
+       </form>
+       <div id="lkpd-saved" class="mt-4 p-4 bg-green-100 rounded-xl text-green-800 hidden">
+        ✅ Jawaban berhasil disimpan!
+       </div>
+      </div><!-- Saved LKPD Answers -->
+      <div id="saved-answers-container" class="card-gradient rounded-2xl p-6 shadow-xl hidden">
+       <h3 class="text-xl font-bold text-[#1e3a5f] mb-4 flex items-center gap-2"><i data-lucide="file-text" class="w-6 h-6 text-[#d4af37]"></i> Jawaban Tersimpan</h3>
+       <div id="saved-answers-list" class="space-y-3"></div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="bg-[#0d1b2a] border-t border-[#d4af37]/30 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+     <p class="text-gray-400 text-sm">© 2024 SDN Kebonagung 1 - Materi Ramadhan</p>
+     <p class="text-[#d4af37] text-sm mt-1">🌙 Selamat Menjalankan Ibadah Puasa 🌙</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default Config
+    const defaultConfig = {
+      app_title: 'Materi Ramadhan',
+      school_name: 'SDN Kebonagung 1',
+      welcome_text: 'Mari belajar tentang keindahan bulan Ramadhan bersama-sama',
+      background_color: '#0d1b2a',
+      surface_color: '#ffffff',
+      text_color: '#1e3a5f',
+      primary_action: '#d4af37',
+      secondary_action: '#1e3a5f'
+    };
+
+    // App State
+    let allRecords = [];
+    let totalScore = 0;
+
+    // Quiz Data
+    const quizQuestions = [
+      {
+        id: 'q1',
+        question: 'Ramadhan adalah bulan ke berapa dalam kalender Hijriyah?',
+        options: ['Bulan ke-7', 'Bulan ke-8', 'Bulan ke-9', 'Bulan ke-10'],
+        correct: 2
+      },
+      {
+        id: 'q2',
+        question: 'Apa yang wajib dilakukan sebelum berpuasa?',
+        options: ['Makan banyak', 'Niat', 'Tidur', 'Olahraga'],
+        correct: 1
+      },
+      {
+        id: 'q3',
+        question: 'Kapan waktu berbuka puasa?',
+        options: ['Saat terbit matahari', 'Saat terbenam matahari', 'Saat tengah malam', 'Saat fajar'],
+        correct: 1
+      },
+      {
+        id: 'q4',
+        question: 'Malam Lailatul Qadar lebih baik dari berapa bulan?',
+        options: ['100 bulan', '500 bulan', '1000 bulan', '10000 bulan'],
+        correct: 2
+      },
+      {
+        id: 'q5',
+        question: 'Apa sunah saat berbuka puasa?',
+        options: ['Makan nasi', 'Makan kurma', 'Makan es krim', 'Makan coklat'],
+        correct: 1
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Memory Game Data
+    const gameCards = [
+      { id: 1, emoji: '🌙', name: 'Bulan' },
+      { id: 2, emoji: '🕌', name: 'Masjid' },
+      { id: 3, emoji: '📖', name: 'Al-Quran' },
+      { id: 4, emoji: '🤲', name: 'Doa' },
+      { id: 5, emoji: '🍇', name: 'Kurma' },
+      { id: 6, emoji: '⭐', name: 'Bintang' }
+    ];
+
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let gameMoves = 0;
+    let gameBoard = [];
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          document.getElementById('app-title').textContent = config.app_title || defaultConfig.app_title;
+          document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+          document.getElementById('welcome-text').textContent = config.welcome_text || defaultConfig.welcome_text;
+
+          // Apply colors
+          document.body.style.background = `linear-gradient(135deg, ${config.secondary_action || defaultConfig.secondary_action} 0%, ${config.background_color || defaultConfig.background_color} 100%)`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => config.primary_action || defaultConfig.primary_action,
+              set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); }
+            },
+            {
+              get: () => config.secondary_action || defaultConfig.secondary_action,
+              set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['app_title', config.app_title || defaultConfig.app_title],
+          ['school_name', config.school_name || defaultConfig.school_name],
+          ['welcome_text', config.welcome_text || defaultConfig.welcome_text]
+        ])
+      });
+    }
+
+    // Initialize Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        allRecords = data;
+        updateTotalScore();
+        displaySavedAnswers();
+      }
+    };
+
+    async function initDataSDK() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+    }
+
+    // Navigation
+    function showSection(sectionId) {
+      document.querySelectorAll('.section-content').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.section === sectionId) {
+          btn.classList.add('active');
+        }
+      });
+
+      if (sectionId === 'game') {
+        if (gameBoard.length === 0) initMemoryGame();
+        loadQuizQuestion();
+      }
+
+      lucide.createIcons();
+    }
+
+    // Update Total Score
+    function updateTotalScore() {
+      const quizRecords = allRecords.filter(r => r.type === 'quiz' && r.is_correct);
+      totalScore = quizRecords.length * 10;
+      document.getElementById('total-score').textContent = totalScore;
+    }
+
+    // Memory Game Functions
+    function initMemoryGame() {
+      const doubledCards = [...gameCards, ...gameCards];
+      gameBoard = doubledCards.sort(() => Math.random() - 0.5).map((card, index) => ({
+        ...card,
+        uniqueId: index,
+        flipped: false,
+        matched: false
+      }));
+
+      renderGameBoard();
+      gameMoves = 0;
+      matchedPairs = 0;
+      flippedCards = [];
+      updateGameStats();
+    }
+
+    function renderGameBoard() {
+      const container = document.getElementById('memory-game');
+      container.innerHTML = gameBoard.map((card, index) => `
+        <div class="game-card aspect-square bg-gradient-to-br from-[#1e3a5f] to-[#0d1b2a] rounded-xl flex items-center justify-center cursor-pointer shadow-lg ${card.matched ? 'matched' : ''}" 
+             onclick="flipCard(${index})" data-index="${index}">
+          <div class="card-front text-4xl ${card.flipped || card.matched ? '' : 'hidden'}">${card.emoji}</div>
+          <div class="card-back text-3xl ${card.flipped || card.matched ? 'hidden' : ''}">❓</div>
+        </div>
+      `).join('');
+    }
+
+    function flipCard(index) {
+      const card = gameBoard[index];
+      if (card.flipped || card.matched || flippedCards.length >= 2) return;
+
+      card.flipped = true;
+      flippedCards.push(index);
+      renderGameBoard();
+
+      if (flippedCards.length === 2) {
+        gameMoves++;
+        updateGameStats();
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [first, second] = flippedCards;
+      const card1 = gameBoard[first];
+      const card2 = gameBoard[second];
+
+      if (card1.id === card2.id) {
+        card1.matched = true;
+        card2.matched = true;
+        matchedPairs++;
+        flippedCards = [];
+        updateGameStats();
+
+        if (matchedPairs === 6) {
+          document.getElementById('game-status').classList.remove('hidden');
+        }
+      } else {
+        setTimeout(() => {
+          card1.flipped = false;
+          card2.flipped = false;
+          flippedCards = [];
+          renderGameBoard();
+        }, 1000);
+      }
+
+      renderGameBoard();
+    }
+
+    function updateGameStats() {
+      document.getElementById('game-moves').textContent = gameMoves;
+      document.getElementById('game-pairs').textContent = matchedPairs;
+    }
+
+    function resetGame() {
+      document.getElementById('game-status').classList.add('hidden');
+      initMemoryGame();
+    }
+
+    // Quiz Functions
+    function loadQuizQuestion() {
+      const question = quizQuestions[currentQuizIndex];
+      document.getElementById('quiz-current').textContent = currentQuizIndex + 1;
+      document.getElementById('quiz-progress').style.width = `${((currentQuizIndex + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-question').textContent = question.question;
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = question.options.map((option, index) => `
+        <div class="quiz-option p-4 border-2 border-gray-200 rounded-xl hover:bg-gray-50 transition" 
+             onclick="selectAnswer(${index})" data-index="${index}">
+          <span class="font-semibold text-[#1e3a5f]">${String.fromCharCode(65 + index)}.</span> ${option}
+        </div>
+      `).join('');
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next').classList.add('hidden');
+      document.getElementById('quiz-restart').classList.add('hidden');
+      quizAnswered = false;
+    }
+
+    async function selectAnswer(index) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const question = quizQuestions[currentQuizIndex];
+      const isCorrect = index === question.correct;
+
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach((opt, i) => {
+        opt.classList.add(i === question.correct ? 'correct' : (i === index && !isCorrect ? 'wrong' : ''));
+      });
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+      
+      if (isCorrect) {
+        quizScore += 10;
+        document.getElementById('quiz-score').textContent = quizScore;
+        feedback.className = 'mt-4 p-4 rounded-xl bg-green-100 text-green-800';
+        feedback.innerHTML = '✅ <strong>Benar!</strong> Kamu hebat! +10 poin';
+      } else {
+        feedback.className = 'mt-4 p-4 rounded-xl bg-red-100 text-red-800';
+        feedback.innerHTML = `❌ <strong>Salah!</strong> Jawaban yang benar adalah: ${question.options[question.correct]}`;
+      }
+
+      // Save to Data SDK
+      if (window.dataSdk && allRecords.length < 999) {
+        await window.dataSdk.create({
+          id: `quiz-${Date.now()}`,
+          type: 'quiz',
+          question_id: question.id,
+          answer: question.options[index],
+          is_correct: isCorrect,
+          score: isCorrect ? 10 : 0,
+          completed_at: new Date().toISOString()
+        });
+      }
+
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        document.getElementById('quiz-next').classList.remove('hidden');
+      } else {
+        document.getElementById('quiz-restart').classList.remove('hidden');
+        feedback.innerHTML += `<br><br>🎉 <strong>Kuis Selesai!</strong> Skor akhir: ${quizScore}/${quizQuestions.length * 10}`;
+      }
+    }
+
+    function nextQuestion() {
+      currentQuizIndex++;
+      loadQuizQuestion();
+    }
+
+    function restartQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quiz-score').textContent = 0;
+      loadQuizQuestion();
+    }
+
+    // LKPD Functions
+    document.getElementById('lkpd-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('lkpd-submit');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="animate-pulse">Menyimpan...</span>';
+
+      const answers = {
+        id: `lkpd-${Date.now()}`,
+        type: 'lkpd',
+        question_id: 'all',
+        answer: JSON.stringify({
+          q1: document.getElementById('lkpd-1').value,
+          q2: document.getElementById('lkpd-2').value,
+          q3: document.getElementById('lkpd-3').value,
+          q4: document.getElementById('lkpd-4').value,
+          q5: document.getElementById('lkpd-5').value,
+          q6: document.getElementById('lkpd-6').value
+        }),
+        is_correct: true,
+        score: 0,
+        completed_at: new Date().toISOString()
+      };
+
+      if (window.dataSdk && allRecords.length < 999) {
+        const result = await window.dataSdk.create(answers);
+        if (result.isOk) {
+          document.getElementById('lkpd-saved').classList.remove('hidden');
+          setTimeout(() => {
+            document.getElementById('lkpd-saved').classList.add('hidden');
+          }, 3000);
+        }
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i data-lucide="save" class="w-5 h-5"></i> Simpan Jawaban';
+      lucide.createIcons();
+    });
+
+    function clearLKPD() {
+      document.getElementById('lkpd-form').reset();
+    }
+
+    function displaySavedAnswers() {
+      const lkpdRecords = allRecords.filter(r => r.type === 'lkpd');
+      const container = document.getElementById('saved-answers-container');
+      const list = document.getElementById('saved-answers-list');
+
+      if (lkpdRecords.length > 0) {
+        container.classList.remove('hidden');
+        list.innerHTML = lkpdRecords.map(record => {
+          const answers = JSON.parse(record.answer);
+          const date = new Date(record.completed_at).toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          return `
+            <div class="bg-gray-50 p-4 rounded-xl">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-gray-500">📅 ${date}</span>
+                <button onclick="deleteLKPD('${record.__backendId}')" class="text-red-500 hover:text-red-700 text-sm">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="text-sm text-gray-700 space-y-1">
+                <p><strong>1.</strong> ${answers.q1 || '-'}</p>
+                <p><strong>2.</strong> ${answers.q2 || '-'}</p>
+                <p><strong>3.</strong> ${answers.q3 || '-'}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      } else {
+        container.classList.add('hidden');
+      }
+    }
+
+    async function deleteLKPD(backendId) {
+      const record = allRecords.find(r => r.__backendId === backendId);
+      if (record && window.dataSdk) {
+        await window.dataSdk.delete(record);
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      await initDataSDK();
+      loadQuizQuestion();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d8e3b3ed29e8a56',t:'MTc3MjkzNTA3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

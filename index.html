@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Agama Islam - SDN Kebonagung 1 Sukodono</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-poppins { font-family: 'Poppins', sans-serif; }
+    .pattern-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-poppins">
+  <div id="app" class="h-full overflow-auto scrollbar-hide bg-gradient-to-br from-emerald-900 via-teal-800 to-cyan-900 pattern-bg">
+   <!-- Header -->
+   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
+        <span class="text-2xl">🕌</span>
+       </div>
+       <div>
+        <h1 id="school-name" class="text-lg font-bold text-emerald-800">SDN Kebonagung 1 Sukodono</h1>
+        <p class="text-xs text-emerald-600">Portal Pembelajaran Agama Islam</p>
+       </div>
+      </div>
+      <nav id="main-nav" class="hidden md:flex items-center gap-2">
+       <button onclick="showSection('home')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-100 transition-colors">Beranda</button> <button onclick="showSection('prophets')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-100 transition-colors">25 Nabi &amp; Rasul</button> <button onclick="showSection('hadith')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-100 transition-colors">Hadis Arbain</button> <button onclick="showSection('stories')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-100 transition-colors">Kisah Islami</button><a href="index2.html" target="_blank" rel="noopener noreferrer" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-100 transition-colors">ℹ️ Pesantren Ramadhan</a> <a href="https://mediasdnkebonagung1.github.io/arskasa-jaya/" target="_blank" rel="noopener noreferrer" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-100 transition-colors">ℹ️ Informasi</a>
+      </nav><button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-emerald-100">
+       <svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2 border-t border-emerald-100 pt-4">
+      <div class="flex flex-col gap-2">
+       <button onclick="showSection('home'); toggleMobileMenu();" class="px-4 py-2 rounded-lg text-left text-sm font-medium text-emerald-700 hover:bg-emerald-100">🏠 Beranda</button> <button onclick="showSection('prophets'); toggleMobileMenu();" class="px-4 py-2 rounded-lg text-left text-sm font-medium text-emerald-700 hover:bg-emerald-100">📖 25 Nabi &amp; Rasul</button> <button onclick="showSection('hadith'); toggleMobileMenu();" class="px-4 py-2 rounded-lg text-left text-sm font-medium text-emerald-700 hover:bg-emerald-100">📚 Hadis Arbain</button> <button onclick="showSection('stories'); toggleMobileMenu();" class="px-4 py-2 rounded-lg text-left text-sm font-medium text-emerald-700 hover:bg-emerald-100">✨ Kisah Islami</button> <a href="https://mediasdnkebonagung1.github.io/arskasa-jaya/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-left text-sm font-medium text-emerald-700 hover:bg-emerald-100">ℹ️ Informasi</a>
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Home Section -->
+    <section id="section-home" class="animate-fade-in">
+     <div class="text-center mb-12">
+      <div class="inline-block animate-float mb-6">
+       <span class="text-7xl">☪️</span>
+      </div>
+      <h2 id="welcome-text" class="text-3xl md:text-4xl font-bold text-white mb-4">Selamat Datang di Portal Pembelajaran</h2>
+      <p class="text-emerald-100 text-lg max-w-2xl mx-auto">Belajar agama Islam dengan menyenangkan! Temukan kisah para Nabi, hadis pilihan, dan cerita-cerita inspiratif.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <!-- Card 1 -->
+      <div onclick="showSection('prophets')" class="card-hover bg-white rounded-2xl p-6 cursor-pointer shadow-xl">
+       <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+        <span class="text-3xl">📖</span>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">25 Nabi &amp; Rasul</h3>
+       <p class="text-gray-600 text-sm mb-4">Pelajari kisah perjalanan 25 Nabi dan Rasul yang wajib diketahui setiap Muslim.</p>
+       <div class="flex items-center text-amber-600 font-medium text-sm">
+        <span>Baca Selengkapnya</span>
+        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+       </div>
+      </div><!-- Card 2 -->
+      <div onclick="showSection('hadith')" class="card-hover bg-white rounded-2xl p-6 cursor-pointer shadow-xl">
+       <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+        <span class="text-3xl">📚</span>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">Hadis Arbain Nawawi</h3>
+       <p class="text-gray-600 text-sm mb-4">Kumpulan 42 hadis pilihan yang menjadi dasar ajaran Islam dari Imam Nawawi.</p>
+       <div class="flex items-center text-emerald-600 font-medium text-sm">
+        <span>Baca Selengkapnya</span>
+        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+       </div>
+      </div><!-- Card 3 -->
+      <div onclick="showSection('stories')" class="card-hover bg-white rounded-2xl p-6 cursor-pointer shadow-xl">
+       <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+        <span class="text-3xl">✨</span>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-2">Kisah-Kisah Islami</h3>
+       <p class="text-gray-600 text-sm mb-4">Cerita inspiratif dari para sahabat, ulama, dan tokoh Islam sepanjang sejarah.</p>
+       <div class="flex items-center text-purple-600 font-medium text-sm">
+        <span>Baca Selengkapnya</span>
+        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+       </div>
+      </div>
+     </div><!-- Doa Harian -->
+     <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
+      <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2"><span>🤲</span> Doa Pembuka Ilmu</h3>
+      <div class="text-center">
+       <p class="font-amiri text-3xl text-white mb-4 leading-relaxed">رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p>
+       <p class="text-emerald-200 italic">"Robbii zidnii 'ilman warzuqnii fahmaa"</p>
+       <p class="text-white mt-2">"Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman"</p>
+      </div>
+     </div>
+    </section><!-- Prophets Section -->
+    <section id="section-prophets" class="hidden animate-fade-in">
+     <div class="flex items-center justify-between mb-8">
+      <div>
+       <button onclick="showSection('home')" class="text-emerald-200 hover:text-white mb-2 flex items-center gap-1 text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg> Kembali </button>
+       <h2 class="text-3xl font-bold text-white">📖 Kisah 25 Nabi &amp; Rasul</h2>
+       <p class="text-emerald-200 mt-2">Mengenal para utusan Allah yang membawa petunjuk bagi umat manusia</p>
+      </div>
+     </div>
+     <div id="prophets-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Prophets cards will be inserted here -->
+     </div><!-- Prophet Detail Modal -->
+     <div id="prophet-detail" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85%] overflow-hidden shadow-2xl">
+       <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-6">
+        <div class="flex items-center justify-between">
+         <h3 id="prophet-name" class="text-2xl font-bold text-white"></h3><button onclick="closeProphetDetail()" class="text-white/80 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg></button>
+        </div>
+        <p id="prophet-title" class="text-amber-100 mt-1"></p>
+       </div>
+       <div class="p-6 overflow-y-auto max-h-96">
+        <div id="prophet-content" class="prose prose-emerald"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Hadith Section -->
+    <section id="section-hadith" class="hidden animate-fade-in">
+     <div class="flex items-center justify-between mb-8">
+      <div>
+       <button onclick="showSection('home')" class="text-emerald-200 hover:text-white mb-2 flex items-center gap-1 text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg> Kembali </button>
+       <h2 class="text-3xl font-bold text-white">📚 Hadis Arbain Nawawi</h2>
+       <p class="text-emerald-200 mt-2">42 hadis pilihan yang menjadi dasar ajaran Islam</p>
+      </div>
+     </div>
+     <div id="hadith-list" class="space-y-4">
+      <!-- Hadith cards will be inserted here -->
+     </div>
+    </section><!-- Stories Section -->
+    <section id="section-stories" class="hidden animate-fade-in">
+     <div class="flex items-center justify-between mb-8">
+      <div>
+       <button onclick="showSection('home')" class="text-emerald-200 hover:text-white mb-2 flex items-center gap-1 text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg> Kembali </button>
+       <h2 class="text-3xl font-bold text-white">✨ Kisah-Kisah Islami</h2>
+       <p class="text-emerald-200 mt-2">Cerita inspiratif untuk memperkuat iman dan akhlak</p>
+      </div>
+     </div>
+     <div id="stories-list" class="grid md:grid-cols-2 gap-6">
+      <!-- Stories cards will be inserted here -->
+     </div><!-- Story Detail Modal -->
+     <div id="story-detail" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85%] overflow-hidden shadow-2xl">
+       <div class="bg-gradient-to-r from-purple-500 to-indigo-500 p-6">
+        <div class="flex items-center justify-between">
+         <h3 id="story-title" class="text-2xl font-bold text-white"></h3><button onclick="closeStoryDetail()" class="text-white/80 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg></button>
+        </div>
+       </div>
+       <div class="p-6 overflow-y-auto max-h-96">
+        <div id="story-content" class="prose prose-purple text-gray-700 leading-relaxed"></div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="bg-emerald-950/50 backdrop-blur-md border-t border-white/10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+     <div class="text-center">
+      <p class="text-emerald-200 font-medium">SDN Kebonagung 1 Sukodono</p>
+      <p class="text-emerald-300/60 text-sm mt-2">Portal Pembelajaran Agama Islam untuk Siswa</p>
+      <p class="text-emerald-300/40 text-xs mt-4">© 2024 - Dibuat dengan ❤️ untuk pendidikan Islam</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Data 25 Nabi & Rasul
+    const prophetsData = [
+      {
+        name: "Nabi Adam AS",
+        title: "Manusia & Nabi Pertama",
+        icon: "🌍",
+        story: `<p><strong>Nabi Adam AS</strong> adalah manusia pertama yang diciptakan Allah SWT dari tanah. Beliau juga merupakan nabi pertama yang diutus kepada umat manusia.</p>
+        <p class="mt-3"><strong>Kisah Penciptaan:</strong> Allah menciptakan Adam dari tanah, lalu meniupkan ruh ke dalamnya. Allah mengajarkan semua nama-nama kepada Adam dan memerintahkan para malaikat untuk bersujud kepada Adam sebagai penghormatan.</p>
+        <p class="mt-3"><strong>Di Surga:</strong> Adam dan istrinya Hawa tinggal di surga. Namun, mereka dilarang mendekati satu pohon. Iblis berhasil menggoda mereka hingga memakan buah dari pohon tersebut.</p>
+        <p class="mt-3"><strong>Turun ke Bumi:</strong> Setelah melanggar larangan, Adam dan Hawa diturunkan ke bumi. Mereka bertaubat dan Allah menerima taubat mereka.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Kisah Nabi Adam mengajarkan kita tentang pentingnya taat kepada Allah, bertaubat dari kesalahan, dan waspada terhadap godaan setan.</p>`
+      },
+      {
+        name: "Nabi Idris AS",
+        title: "Nabi yang Diangkat ke Langit",
+        icon: "⭐",
+        story: `<p><strong>Nabi Idris AS</strong> adalah nabi ketiga setelah Adam dan Syits. Beliau terkenal sangat cerdas dan merupakan manusia pertama yang menulis dengan pena.</p>
+        <p class="mt-3"><strong>Keistimewaan:</strong> Nabi Idris adalah orang pertama yang mempelajari ilmu astronomi dan matematika. Beliau juga mengajarkan cara menjahit pakaian kepada umatnya.</p>
+        <p class="mt-3"><strong>Diangkat ke Langit:</strong> Allah SWT mengangkat Nabi Idris ke tempat yang tinggi sebagaimana disebutkan dalam Al-Quran Surat Maryam ayat 57.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Nabi Idris mengajarkan pentingnya menuntut ilmu dan menggunakannya untuk kebaikan umat manusia.</p>`
+      },
+      {
+        name: "Nabi Nuh AS",
+        title: "Pembuat Bahtera",
+        icon: "🚢",
+        story: `<p><strong>Nabi Nuh AS</strong> adalah rasul pertama yang diutus kepada penduduk bumi. Beliau berdakwah selama 950 tahun namun hanya sedikit yang beriman.</p>
+        <p class="mt-3"><strong>Membuat Bahtera:</strong> Allah memerintahkan Nabi Nuh membuat kapal besar (bahtera) untuk menyelamatkan orang-orang beriman dari banjir besar.</p>
+        <p class="mt-3"><strong>Banjir Besar:</strong> Ketika banjir datang, Nabi Nuh dan pengikutnya selamat dalam bahtera, sementara orang-orang kafir termasuk putranya sendiri (Kan'an) tenggelam.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Kisah Nabi Nuh mengajarkan kesabaran dalam berdakwah dan ketaatan kepada perintah Allah meskipun terlihat tidak masuk akal.</p>`
+      },
+      {
+        name: "Nabi Hud AS",
+        title: "Nabi untuk Kaum 'Ad",
+        icon: "🏔️",
+        story: `<p><strong>Nabi Hud AS</strong> diutus kepada kaum 'Ad yang tinggal di Ahqaf (antara Yaman dan Oman). Mereka adalah kaum yang kuat dan membangun bangunan-bangunan megah.</p>
+        <p class="mt-3"><strong>Dakwah:</strong> Nabi Hud mengajak kaumnya untuk menyembah Allah saja, namun mereka menolak dan tetap menyembah berhala.</p>
+        <p class="mt-3"><strong>Azab:</strong> Allah mengirimkan angin kencang selama 7 malam 8 hari yang menghancurkan kaum 'Ad. Hanya Nabi Hud dan pengikutnya yang selamat.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Jangan sombong dengan kekuatan dan kemewahan dunia, karena semua itu tidak ada artinya di hadapan Allah.</p>`
+      },
+      {
+        name: "Nabi Shaleh AS",
+        title: "Nabi untuk Kaum Tsamud",
+        icon: "🐪",
+        story: `<p><strong>Nabi Shaleh AS</strong> diutus kepada kaum Tsamud yang tinggal di daerah Hijr (Arab Saudi utara). Mereka adalah ahli memahat rumah di gunung.</p>
+        <p class="mt-3"><strong>Mukjizat Unta:</strong> Kaum Tsamud meminta bukti kenabian, maka Allah mengeluarkan seekor unta betina dari batu karang sebagai mukjizat.</p>
+        <p class="mt-3"><strong>Pembangkangan:</strong> Kaum Tsamud justru menyembelih unta tersebut, sehingga Allah menurunkan azab berupa suara menggelegar yang menghancurkan mereka.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Jangan merusak atau mengingkari tanda-tanda kebesaran Allah.</p>`
+      },
+      {
+        name: "Nabi Ibrahim AS",
+        title: "Khalilullah (Kekasih Allah)",
+        icon: "🔥",
+        story: `<p><strong>Nabi Ibrahim AS</strong> adalah bapak para nabi. Beliau diberi gelar Khalilullah (Kekasih Allah) karena ketaatannya yang luar biasa.</p>
+        <p class="mt-3"><strong>Menghancurkan Berhala:</strong> Sejak muda, Ibrahim menentang penyembahan berhala. Beliau menghancurkan berhala-berhala kaumnya dan dibakar hidup-hidup, namun api menjadi dingin dan tidak menyakitinya.</p>
+        <p class="mt-3"><strong>Ujian Menyembelih Ismail:</strong> Allah menguji Ibrahim dengan memerintahkan menyembelih putranya Ismail. Ketika keduanya patuh, Allah mengganti Ismail dengan seekor domba.</p>
+        <p class="mt-3"><strong>Membangun Ka'bah:</strong> Ibrahim bersama Ismail membangun Ka'bah sebagai rumah Allah yang pertama di bumi.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Ketaatan total kepada Allah dan siap berkorban demi perintah-Nya.</p>`
+      },
+      {
+        name: "Nabi Luth AS",
+        title: "Nabi untuk Kaum Sodom",
+        icon: "🌋",
+        story: `<p><strong>Nabi Luth AS</strong> adalah keponakan Nabi Ibrahim. Beliau diutus kepada penduduk Sodom dan Gomorrah yang melakukan perbuatan keji.</p>
+        <p class="mt-3"><strong>Dakwah:</strong> Nabi Luth mengajak kaumnya meninggalkan perbuatan keji (homoseksual), namun mereka menolak dan bahkan mengancamnya.</p>
+        <p class="mt-3"><strong>Azab:</strong> Allah mengirim malaikat yang membalikkan negeri mereka dan menghujaninya dengan batu dari tanah yang terbakar.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Allah tidak meridhai perbuatan keji dan akan memberikan azab kepada pelakunya.</p>`
+      },
+      {
+        name: "Nabi Ismail AS",
+        title: "Bapak Bangsa Arab",
+        icon: "💧",
+        story: `<p><strong>Nabi Ismail AS</strong> adalah putra Nabi Ibrahim dari Hajar. Beliau adalah nenek moyang bangsa Arab dan Nabi Muhammad SAW.</p>
+        <p class="mt-3"><strong>Ditinggal di Mekkah:</strong> Saat masih bayi, Ismail dan ibunya Hajar ditinggalkan Ibrahim di lembah Mekkah yang gersang atas perintah Allah.</p>
+        <p class="mt-3"><strong>Air Zamzam:</strong> Ketika Hajar mencari air, Allah memunculkan sumber air zamzam dari bawah kaki Ismail yang menangis.</p>
+        <p class="mt-3"><strong>Rela Disembelih:</strong> Ismail dengan rela hati menerima ketika ayahnya hendak menyembelihnya demi perintah Allah. Peristiwa ini menjadi dasar ibadah Qurban.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Kepatuhan kepada orangtua dan Allah akan mendatangkan keberkahan.</p>`
+      },
+      {
+        name: "Nabi Ishaq AS",
+        title: "Putra Nabi Ibrahim dari Sarah",
+        icon: "👶",
+        story: `<p><strong>Nabi Ishaq AS</strong> adalah putra Nabi Ibrahim dari istrinya Sarah. Kelahirannya merupakan kabar gembira dari Allah ketika Ibrahim dan Sarah sudah lanjut usia.</p>
+        <p class="mt-3"><strong>Kelahiran Ajaib:</strong> Sarah yang sudah sangat tua dan mandul, akhirnya dikaruniai anak setelah Allah mengirim malaikat dengan kabar gembira.</p>
+        <p class="mt-3"><strong>Keturunan:</strong> Dari Ishaq lahir Nabi Ya'qub, dan dari keturunannya lahir banyak nabi Bani Israil.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Tidak ada yang mustahil bagi Allah. Selalu berharap dan berdoa kepada-Nya.</p>`
+      },
+      {
+        name: "Nabi Ya'qub AS",
+        title: "Israil (Hamba Allah)",
+        icon: "🌟",
+        story: `<p><strong>Nabi Ya'qub AS</strong> adalah putra Nabi Ishaq. Beliau juga dikenal dengan nama Israil yang berarti hamba Allah. Dari beliau lahir 12 anak yang menjadi nenek moyang Bani Israil.</p>
+        <p class="mt-3"><strong>12 Putra:</strong> Ya'qub memiliki 12 putra, yang paling terkenal adalah Yusuf. Kisah mereka diabadikan dalam Al-Quran Surat Yusuf.</p>
+        <p class="mt-3"><strong>Kesabaran:</strong> Ya'qub sangat bersabar ketika kehilangan Yusuf. Beliau menangis hingga matanya memutih, namun tetap berharap kepada Allah.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Kesabaran dalam menghadapi musibah dan tidak berputus asa dari rahmat Allah.</p>`
+      },
+      {
+        name: "Nabi Yusuf AS",
+        title: "Nabi yang Rupawan",
+        icon: "🌙",
+        story: `<p><strong>Nabi Yusuf AS</strong> adalah putra Nabi Ya'qub. Beliau terkenal dengan ketampanannya dan kisahnya yang penuh hikmah dalam Al-Quran.</p>
+        <p class="mt-3"><strong>Mimpi:</strong> Sejak kecil, Yusuf bermimpi melihat 11 bintang, matahari, dan bulan bersujud kepadanya.</p>
+        <p class="mt-3"><strong>Dijual Saudara:</strong> Karena iri, saudara-saudaranya memasukkan Yusuf ke dalam sumur dan menjualnya sebagai budak.</p>
+        <p class="mt-3"><strong>Godaan Zulaikha:</strong> Di Mesir, Yusuf digoda oleh istri tuannya namun beliau tetap menjaga kehormatan dan memilih dipenjara.</p>
+        <p class="mt-3"><strong>Menjadi Bendahara:</strong> Karena kemampuannya menafsir mimpi raja, Yusuf diangkat menjadi bendahara Mesir dan akhirnya bertemu kembali dengan keluarganya.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Menjaga kesucian diri, sabar dalam ujian, dan percaya takdir Allah selalu indah.</p>`
+      },
+      {
+        name: "Nabi Ayyub AS",
+        title: "Nabi yang Sangat Sabar",
+        icon: "🙏",
+        story: `<p><strong>Nabi Ayyub AS</strong> adalah contoh kesabaran yang luar biasa. Beliau diuji Allah dengan kehilangan harta, anak-anak, dan kesehatan.</p>
+        <p class="mt-3"><strong>Ujian Berat:</strong> Ayyub kehilangan semua hartanya, anak-anaknya meninggal, dan tubuhnya dipenuhi penyakit selama bertahun-tahun.</p>
+        <p class="mt-3"><strong>Kesabaran:</strong> Meskipun dalam penderitaan, Ayyub tidak pernah mengeluh kepada Allah. Beliau tetap bersyukur dan berdoa.</p>
+        <p class="mt-3"><strong>Kesembuhan:</strong> Allah menyembuhkan Ayyub dan mengembalikan hartanya berlipat ganda sebagai balasan atas kesabarannya.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Sabar dalam menghadapi musibah dan tidak berputus asa dari pertolongan Allah.</p>`
+      },
+      {
+        name: "Nabi Syu'aib AS",
+        title: "Nabi untuk Kaum Madyan",
+        icon: "⚖️",
+        story: `<p><strong>Nabi Syu'aib AS</strong> diutus kepada penduduk Madyan dan Aikah. Beliau mengajak mereka untuk jujur dalam berdagang.</p>
+        <p class="mt-3"><strong>Dakwah:</strong> Kaum Madyan suka mengurangi timbangan dan berbuat curang dalam perdagangan. Syu'aib mengajak mereka untuk jujur.</p>
+        <p class="mt-3"><strong>Penolakan:</strong> Kaumnya menolak dan mengancam akan mengusir Syu'aib. Allah kemudian menurunkan azab berupa gempa dan suara menggelegar.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Kejujuran dalam berdagang dan bermuamalah adalah bagian dari iman.</p>`
+      },
+      {
+        name: "Nabi Musa AS",
+        title: "Kalimullah (Yang Diajak Bicara Allah)",
+        icon: "🌊",
+        story: `<p><strong>Nabi Musa AS</strong> adalah nabi yang paling sering disebut dalam Al-Quran. Beliau diutus untuk membebaskan Bani Israil dari penindasan Fir'aun.</p>
+        <p class="mt-3"><strong>Bayi di Sungai:</strong> Untuk menyelamatkannya dari pembunuhan, bayi Musa dihanyutkan di sungai Nil dan dipungut oleh istri Fir'aun.</p>
+        <p class="mt-3"><strong>Tongkat Ajaib:</strong> Allah memberi Musa mukjizat berupa tongkat yang bisa berubah menjadi ular dan membelah laut.</p>
+        <p class="mt-3"><strong>Membelah Laut:</strong> Ketika dikejar Fir'aun, Musa membelah Laut Merah dengan tongkatnya dan Bani Israil selamat, sementara Fir'aun tenggelam.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Keberanian melawan kezaliman dan percaya pada pertolongan Allah.</p>`
+      },
+      {
+        name: "Nabi Harun AS",
+        title: "Saudara & Pendamping Nabi Musa",
+        icon: "🗣️",
+        story: `<p><strong>Nabi Harun AS</strong> adalah kakak Nabi Musa. Beliau diutus bersama Musa untuk berdakwah kepada Fir'aun.</p>
+        <p class="mt-3"><strong>Pendamping Musa:</strong> Musa memohon kepada Allah agar Harun menjadi pendampingnya karena Harun lebih fasih berbicara.</p>
+        <p class="mt-3"><strong>Peristiwa Samiri:</strong> Ketika Musa naik ke bukit Sinai, sebagian Bani Israil membuat patung anak sapi untuk disembah. Harun berusaha mencegah namun tidak didengar.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Pentingnya kerjasama dalam dakwah dan tidak berdiam diri melihat kemungkaran.</p>`
+      },
+      {
+        name: "Nabi Dzulkifli AS",
+        title: "Nabi yang Sabar & Taat",
+        icon: "📿",
+        story: `<p><strong>Nabi Dzulkifli AS</strong> adalah nabi yang disebutkan dalam Al-Quran dengan sifat sabar dan taat kepada Allah.</p>
+        <p class="mt-3"><strong>Nama:</strong> Nama Dzulkifli berarti "yang memiliki bagian/jaminan". Ada yang berpendapat beliau adalah Nabi Ilyas atau Nabi lain.</p>
+        <p class="mt-3"><strong>Sifat:</strong> Al-Quran memuji Dzulkifli sebagai orang yang sabar dan termasuk golongan orang-orang yang baik.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Kesabaran dan ketaatan adalah sifat yang dicintai Allah.</p>`
+      },
+      {
+        name: "Nabi Daud AS",
+        title: "Raja & Nabi yang Diberi Zabur",
+        icon: "🎵",
+        story: `<p><strong>Nabi Daud AS</strong> adalah nabi sekaligus raja Bani Israil. Beliau diberi kitab Zabur dan suara yang sangat merdu.</p>
+        <p class="mt-3"><strong>Mengalahkan Jalut:</strong> Saat masih muda, Daud mengalahkan raksasa Jalut (Goliath) dengan ketapel, yang menjadi titik balik kemenangan Bani Israil.</p>
+        <p class="mt-3"><strong>Kitab Zabur:</strong> Allah menurunkan Zabur kepada Daud yang berisi pujian dan doa kepada Allah.</p>
+        <p class="mt-3"><strong>Suara Merdu:</strong> Suara Daud begitu merdu sehingga gunung-gunung dan burung-burung ikut bertasbih bersamanya.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Gunakan nikmat yang Allah berikan untuk beribadah dan memuji-Nya.</p>`
+      },
+      {
+        name: "Nabi Sulaiman AS",
+        title: "Raja yang Menguasai Jin & Hewan",
+        icon: "👑",
+        story: `<p><strong>Nabi Sulaiman AS</strong> adalah putra Nabi Daud. Beliau adalah raja yang sangat kaya dan diberi kemampuan memahami bahasa hewan dan menguasai jin.</p>
+        <p class="mt-3"><strong>Kerajaan Besar:</strong> Sulaiman memiliki kerajaan yang sangat besar dengan tentara dari jin, manusia, dan burung.</p>
+        <p class="mt-3"><strong>Ratu Balqis:</strong> Sulaiman mengundang Ratu Balqis dari Saba untuk meninggalkan penyembahan matahari dan beriman kepada Allah.</p>
+        <p class="mt-3"><strong>Istana Megah:</strong> Jin membangun istana-istana megah untuk Sulaiman, termasuk istana dari kristal yang mengagumkan Ratu Balqis.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Kekayaan dan kekuasaan harus digunakan untuk menegakkan kebenaran dan menyembah Allah.</p>`
+      },
+      {
+        name: "Nabi Ilyas AS",
+        title: "Nabi yang Mengajak Menyembah Allah",
+        icon: "⛰️",
+        story: `<p><strong>Nabi Ilyas AS</strong> diutus kepada penduduk Ba'labak (Libanon) yang menyembah berhala bernama Ba'l.</p>
+        <p class="mt-3"><strong>Dakwah:</strong> Ilyas mengajak kaumnya untuk meninggalkan penyembahan berhala Ba'l dan menyembah Allah saja.</p>
+        <p class="mt-3"><strong>Penolakan:</strong> Kaumnya menolak dan mengancam Ilyas. Namun beliau tetap teguh dalam dakwahnya.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Keteguhan dalam menyampaikan kebenaran meskipun ditolak banyak orang.</p>`
+      },
+      {
+        name: "Nabi Ilyasa AS",
+        title: "Penerus Nabi Ilyas",
+        icon: "🌿",
+        story: `<p><strong>Nabi Ilyasa AS</strong> adalah murid dan penerus Nabi Ilyas dalam berdakwah kepada Bani Israil.</p>
+        <p class="mt-3"><strong>Kemuliaan:</strong> Allah memuji Ilyasa dalam Al-Quran sebagai orang yang dipilih dan termasuk golongan orang-orang yang baik.</p>
+        <p class="mt-3"><strong>Dakwah:</strong> Ilyasa melanjutkan misi Ilyas dalam mengajak Bani Israil kembali kepada tauhid.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Pentingnya meneruskan perjuangan dakwah dari generasi ke generasi.</p>`
+      },
+      {
+        name: "Nabi Yunus AS",
+        title: "Nabi yang Ditelan Ikan",
+        icon: "🐋",
+        story: `<p><strong>Nabi Yunus AS</strong> diutus kepada penduduk Niniwe (Irak). Beliau terkenal dengan kisah ditelan ikan paus.</p>
+        <p class="mt-3"><strong>Meninggalkan Kaum:</strong> Ketika kaumnya menolak dakwahnya, Yunus meninggalkan mereka tanpa izin Allah dan naik kapal.</p>
+        <p class="mt-3"><strong>Ditelan Ikan:</strong> Kapal mengalami badai dan Yunus dilempar ke laut, lalu ditelan ikan besar. Di dalam perut ikan, beliau bertasbih dan bertaubat.</p>
+        <p class="mt-3"><strong>Diselamatkan:</strong> Allah memerintahkan ikan memuntahkan Yunus ke pantai. Beliau kemudian kembali ke kaumnya yang akhirnya beriman.</p>
+        <p class="mt-3"><strong>Doa Yunus:</strong> "Laa ilaaha illa anta subhaanaka innii kuntu minazh zhaalimiin" (Tidak ada Tuhan selain Engkau, Maha Suci Engkau, sesungguhnya aku termasuk orang-orang yang zalim).</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Jangan putus asa dalam berdakwah dan selalu bertaubat kepada Allah.</p>`
+      },
+      {
+        name: "Nabi Zakaria AS",
+        title: "Ayah Nabi Yahya",
+        icon: "🤲",
+        story: `<p><strong>Nabi Zakaria AS</strong> adalah imam Baitul Maqdis dan pemelihara Maryam (ibu Nabi Isa). Beliau adalah ayah dari Nabi Yahya.</p>
+        <p class="mt-3"><strong>Doa untuk Keturunan:</strong> Zakaria sudah sangat tua dan istrinya mandul, namun beliau tetap berdoa meminta keturunan yang saleh.</p>
+        <p class="mt-3"><strong>Dikaruniai Yahya:</strong> Allah mengabulkan doanya dan mengkaruniai putra bernama Yahya, nama yang belum pernah ada sebelumnya.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Tidak ada kata terlambat untuk berdoa. Allah Maha Kuasa mengabulkan doa hamba-Nya.</p>`
+      },
+      {
+        name: "Nabi Yahya AS",
+        title: "Nabi yang Diberi Hikmah Sejak Kecil",
+        icon: "📖",
+        story: `<p><strong>Nabi Yahya AS</strong> adalah putra Nabi Zakaria. Beliau diberi hikmah dan kenabian sejak masih kecil.</p>
+        <p class="mt-3"><strong>Diberi Hikmah:</strong> Allah memberikan hikmah kepada Yahya sejak kecil. Beliau tumbuh sebagai anak yang sangat taat dan berbakti kepada orangtua.</p>
+        <p class="mt-3"><strong>Sifat Mulia:</strong> Yahya digambarkan sebagai orang yang takwa, berbakti kepada orangtua, dan tidak sombong.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Berbakti kepada orangtua dan menuntut ilmu sejak kecil.</p>`
+      },
+      {
+        name: "Nabi Isa AS",
+        title: "Ruhullah (Ruh dari Allah)",
+        icon: "✨",
+        story: `<p><strong>Nabi Isa AS</strong> adalah nabi yang dilahirkan tanpa ayah dari Maryam. Beliau diberi banyak mukjizat dan diangkat ke langit.</p>
+        <p class="mt-3"><strong>Kelahiran Ajaib:</strong> Isa lahir dari Maryam tanpa ayah. Allah menciptakannya dengan kalimat "Kun" (jadilah) seperti penciptaan Adam.</p>
+        <p class="mt-3"><strong>Mukjizat:</strong> Isa bisa berbicara saat masih bayi, menyembuhkan orang buta dan lepra, serta menghidupkan orang mati dengan izin Allah.</p>
+        <p class="mt-3"><strong>Diangkat ke Langit:</strong> Allah menyelamatkan Isa dari pembunuhan dengan mengangkatnya ke langit. Beliau akan turun kembali di akhir zaman.</p>
+        <p class="mt-3"><strong>Injil:</strong> Isa diturunkan Injil yang berisi petunjuk dan kabar gembira tentang kedatangan Nabi Muhammad.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Isa adalah hamba dan nabi Allah, bukan Tuhan. Beliau mengajarkan tauhid seperti nabi-nabi lainnya.</p>`
+      },
+      {
+        name: "Nabi Muhammad SAW",
+        title: "Penutup Para Nabi",
+        icon: "🕋",
+        story: `<p><strong>Nabi Muhammad SAW</strong> adalah nabi dan rasul terakhir. Beliau diutus sebagai rahmat bagi seluruh alam.</p>
+        <p class="mt-3"><strong>Kelahiran:</strong> Muhammad lahir di Mekkah pada tahun Gajah (570 M). Ayahnya Abdullah wafat sebelum beliau lahir, dan ibunya Aminah wafat saat beliau berusia 6 tahun.</p>
+        <p class="mt-3"><strong>Masa Muda:</strong> Muhammad dikenal sebagai Al-Amin (yang terpercaya) karena kejujuran dan akhlaknya yang mulia.</p>
+        <p class="mt-3"><strong>Menerima Wahyu:</strong> Pada usia 40 tahun di Gua Hira, Muhammad menerima wahyu pertama dari Allah melalui Malaikat Jibril.</p>
+        <p class="mt-3"><strong>Dakwah:</strong> Beliau berdakwah selama 23 tahun, 13 tahun di Mekkah dan 10 tahun di Madinah, hingga Islam tersebar ke seluruh jazirah Arab.</p>
+        <p class="mt-3"><strong>Al-Quran:</strong> Muhammad diturunkan Al-Quran sebagai mukjizat terbesar dan petunjuk bagi seluruh umat manusia hingga akhir zaman.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Meneladani akhlak Rasulullah dalam kehidupan sehari-hari dan mencintai beliau melebihi cinta kepada yang lain.</p>`
+      }
+    ];
+
+    // Data Hadis Arbain Nawawi
+    const hadithData = [
+      {
+        number: 1,
+        title: "Niat",
+        arabic: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+        latin: "Innamal a'maalu binniyyaat, wa innamaa likulli imri'in maa nawaa",
+        meaning: "Sesungguhnya setiap amal perbuatan tergantung pada niatnya. Dan sesungguhnya setiap orang akan mendapatkan apa yang ia niatkan.",
+        lesson: "Niat adalah dasar dari setiap amal. Amal yang sama bisa bernilai ibadah atau tidak tergantung niatnya."
+      },
+      {
+        number: 2,
+        title: "Islam, Iman, dan Ihsan",
+        arabic: "أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ",
+        latin: "An ta'budallaha ka-annaka taraahu, fa in lam takun taraahu fa innahu yaraak",
+        meaning: "Hendaklah engkau beribadah kepada Allah seakan-akan engkau melihat-Nya. Jika engkau tidak melihat-Nya, sesungguhnya Dia melihatmu.",
+        lesson: "Inilah tingkatan Ihsan - beribadah dengan penuh kesadaran bahwa Allah selalu mengawasi kita."
+      },
+      {
+        number: 3,
+        title: "Rukun Islam",
+        arabic: "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ",
+        latin: "Buniyal Islaamu 'alaa khams",
+        meaning: "Islam dibangun di atas lima perkara: bersaksi bahwa tidak ada Tuhan selain Allah dan Muhammad adalah utusan Allah, mendirikan shalat, menunaikan zakat, puasa Ramadhan, dan haji.",
+        lesson: "Lima rukun Islam adalah fondasi utama yang harus dijalankan setiap Muslim."
+      },
+      {
+        number: 4,
+        title: "Tahapan Penciptaan Manusia",
+        arabic: "إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا",
+        latin: "Inna ahadakum yujma'u khalquhu fi bathni ummihi arba'ina yauman",
+        meaning: "Sesungguhnya penciptaan salah seorang dari kalian dikumpulkan dalam perut ibunya selama 40 hari...",
+        lesson: "Allah menciptakan manusia dengan tahapan yang teratur. Takdir sudah ditetapkan sejak dalam kandungan."
+      },
+      {
+        number: 5,
+        title: "Larangan Bid'ah",
+        arabic: "مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ",
+        latin: "Man ahdatsa fii amrinaa haadza maa laisa minhu fa huwa radd",
+        meaning: "Barangsiapa yang mengada-adakan dalam urusan (agama) kami ini sesuatu yang tidak ada darinya, maka ia tertolak.",
+        lesson: "Ibadah harus sesuai dengan tuntunan Rasulullah SAW, tidak boleh menambah-nambah."
+      },
+      {
+        number: 6,
+        title: "Halal dan Haram",
+        arabic: "إِنَّ الْحَلَالَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ",
+        latin: "Innal halaala bayyinun wa innal haraama bayyinun",
+        meaning: "Sesungguhnya yang halal itu jelas dan yang haram itu jelas, dan di antara keduanya ada perkara syubhat (samar).",
+        lesson: "Tinggalkanlah yang meragukan untuk menuju yang tidak meragukan."
+      },
+      {
+        number: 7,
+        title: "Agama adalah Nasihat",
+        arabic: "الدِّينُ النَّصِيحَةُ",
+        latin: "Ad-diinu an-nashiihah",
+        meaning: "Agama adalah nasihat. Untuk Allah, Kitab-Nya, Rasul-Nya, para pemimpin kaum muslimin, dan kaum muslimin pada umumnya.",
+        lesson: "Saling menasihati dalam kebaikan adalah bagian dari agama."
+      },
+      {
+        number: 8,
+        title: "Kesucian Darah Muslim",
+        arabic: "أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إِلَهَ إِلَّا اللَّهُ",
+        latin: "Umirtu an uqaatilan naasa hattaa yasyhaduu an laa ilaaha illallah",
+        meaning: "Aku diperintahkan untuk memerangi manusia hingga mereka bersaksi bahwa tidak ada Tuhan selain Allah...",
+        lesson: "Darah, harta, dan kehormatan Muslim itu terlindungi."
+      },
+      {
+        number: 9,
+        title: "Larangan yang Memberatkan",
+        arabic: "مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ، وَمَا أَمَرْتُكُمْ بِهِ فَأْتُوا مِنْهُ مَا اسْتَطَعْتُمْ",
+        latin: "Maa nahaytukum 'anhu fajtanibuh, wa maa amartukum bihi fa'tuu minhu mastatho'tum",
+        meaning: "Apa yang aku larang kalian darinya maka tinggalkanlah, dan apa yang aku perintahkan maka kerjakanlah semampu kalian.",
+        lesson: "Larangan harus ditinggalkan total, perintah dikerjakan sesuai kemampuan."
+      },
+      {
+        number: 10,
+        title: "Makanan yang Baik",
+        arabic: "إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا",
+        latin: "Innallaha thayyibun laa yaqbalu illa thayyibaa",
+        meaning: "Sesungguhnya Allah itu baik dan tidak menerima kecuali yang baik.",
+        lesson: "Allah hanya menerima amal dan rezeki yang halal dan baik."
+      },
+      {
+        number: 11,
+        title: "Meninggalkan yang Meragukan",
+        arabic: "دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ",
+        latin: "Da' maa yuriibuka ilaa maa laa yuriibuk",
+        meaning: "Tinggalkanlah apa yang meragukanmu kepada apa yang tidak meragukanmu.",
+        lesson: "Wara' (kehati-hatian) adalah meninggalkan yang syubhat menuju yang jelas halalnya."
+      },
+      {
+        number: 12,
+        title: "Meninggalkan yang Tidak Bermanfaat",
+        arabic: "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+        latin: "Min husni islaami al-mar'i tarkuhu maa laa ya'niih",
+        meaning: "Di antara kebaikan Islam seseorang adalah meninggalkan apa yang tidak bermanfaat baginya.",
+        lesson: "Muslim yang baik tidak mencampuri urusan yang tidak ada manfaatnya."
+      },
+      {
+        number: 13,
+        title: "Mencintai Saudara",
+        arabic: "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+        latin: "Laa yu'minu ahadukum hattaa yuhibba li akhiihi maa yuhibbu linafsihi",
+        meaning: "Tidak beriman salah seorang dari kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri.",
+        lesson: "Tanda iman adalah mencintai sesama Muslim seperti mencintai diri sendiri."
+      },
+      {
+        number: 14,
+        title: "Kesucian Darah Muslim",
+        arabic: "لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ إِلَّا بِإِحْدَى ثَلَاثٍ",
+        latin: "Laa yahillu damu imri'in muslimin illa bi ihdaa tsalaats",
+        meaning: "Tidak halal darah seorang Muslim kecuali dengan salah satu dari tiga perkara...",
+        lesson: "Darah Muslim sangat mulia dan tidak boleh ditumpahkan kecuali dengan hak."
+      },
+      {
+        number: 15,
+        title: "Adab Berbicara",
+        arabic: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+        latin: "Man kaana yu'minu billahi wal yaumil aakhiri fal yaqul khairan au liyasmut",
+        meaning: "Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.",
+        lesson: "Jaga lisan dari perkataan yang tidak bermanfaat atau menyakiti orang lain."
+      },
+      {
+        number: 16,
+        title: "Larangan Marah",
+        arabic: "لَا تَغْضَبْ",
+        latin: "Laa taghdhab",
+        meaning: "Janganlah engkau marah.",
+        lesson: "Menahan marah adalah tanda orang yang kuat dan beriman."
+      },
+      {
+        number: 17,
+        title: "Berbuat Baik (Ihsan)",
+        arabic: "إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ",
+        latin: "Innallaha katabal ihsaana 'alaa kulli syai'",
+        meaning: "Sesungguhnya Allah mewajibkan berbuat baik dalam segala sesuatu.",
+        lesson: "Berbuat baik (ihsan) diwajibkan dalam semua hal, bahkan dalam menyembelih hewan."
+      },
+      {
+        number: 18,
+        title: "Takwa kepada Allah",
+        arabic: "اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ",
+        latin: "Ittaqillaha haitsu maa kunta",
+        meaning: "Bertakwalah kepada Allah di mana saja engkau berada.",
+        lesson: "Takwa harus dijaga di mana pun, baik sendiri maupun di hadapan orang lain."
+      }
+    ];
+
+    // Data Kisah-Kisah Islami
+    const storiesData = [
+      {
+        title: "Kisah Ashabul Kahfi",
+        icon: "🏔️",
+        category: "Al-Quran",
+        summary: "Kisah pemuda-pemuda beriman yang tertidur di gua selama 309 tahun",
+        content: `<p><strong>Kisah Ashabul Kahfi</strong> adalah kisah tentang sekelompok pemuda yang beriman kepada Allah di tengah kaum yang menyembah berhala.</p>
+        <p class="mt-3"><strong>Latar Belakang:</strong> Di zaman Raja Dikyanus yang kejam, ada sekelompok pemuda yang menolak menyembah berhala. Mereka beriman kepada Allah Yang Esa.</p>
+        <p class="mt-3"><strong>Melarikan Diri:</strong> Ketika raja mengancam akan membunuh mereka, pemuda-pemuda ini melarikan diri ke sebuah gua bersama seekor anjing.</p>
+        <p class="mt-3"><strong>Tidur Panjang:</strong> Allah menidurkan mereka selama 309 tahun. Ketika bangun, mereka mengira hanya tidur sehari atau setengah hari.</p>
+        <p class="mt-3"><strong>Tanda Kebesaran Allah:</strong> Kisah ini menjadi bukti kekuasaan Allah atas waktu dan kehidupan.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Teguh pada keimanan meskipun harus meninggalkan segala kemewahan dunia.</p>`
+      },
+      {
+        title: "Kesetiaan Abu Bakar Ash-Shiddiq",
+        icon: "❤️",
+        category: "Sahabat",
+        summary: "Sahabat setia Rasulullah yang selalu percaya dan mendukung beliau",
+        content: `<p><strong>Abu Bakar Ash-Shiddiq</strong> adalah sahabat terdekat Rasulullah SAW. Beliau adalah orang pertama yang beriman dari kalangan pria dewasa.</p>
+        <p class="mt-3"><strong>Gelar Ash-Shiddiq:</strong> Ketika Rasulullah menceritakan kisah Isra' Mi'raj, banyak orang meragukan. Namun Abu Bakar langsung berkata: "Jika beliau yang mengatakannya, maka aku percaya." Sejak itu beliau dijuluki Ash-Shiddiq (yang sangat membenarkan).</p>
+        <p class="mt-3"><strong>Pengorbanan Harta:</strong> Abu Bakar menginfakkan seluruh hartanya untuk Islam. Ketika Rasulullah bertanya: "Apa yang kau tinggalkan untuk keluargamu?" Beliau menjawab: "Allah dan Rasul-Nya."</p>
+        <p class="mt-3"><strong>Teman Hijrah:</strong> Abu Bakar menemani Rasulullah dalam hijrah ke Madinah, bersembunyi di Gua Tsur dari kejaran kaum Quraisy.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Keimanan yang kuat tidak mengenal keraguan. Cinta kepada Rasulullah mengalahkan cinta kepada harta.</p>`
+      },
+      {
+        title: "Umar bin Khattab Masuk Islam",
+        icon: "⚔️",
+        category: "Sahabat",
+        summary: "Kisah masuk Islamnya seorang pemberani yang awalnya memusuhi Islam",
+        content: `<p><strong>Umar bin Khattab</strong> pada awalnya adalah musuh Islam yang sangat keras. Namun Allah memilih beliau untuk menjadi salah satu sahabat terbaik.</p>
+        <p class="mt-3"><strong>Niat Membunuh:</strong> Suatu hari Umar pergi dengan pedang terhunus, berniat membunuh Rasulullah SAW.</p>
+        <p class="mt-3"><strong>Mendengar Quran:</strong> Di tengah perjalanan, seseorang memberitahunya bahwa adiknya Fatimah sudah masuk Islam. Umar marah dan mendatangi rumah adiknya.</p>
+        <p class="mt-3"><strong>Hati yang Luluh:</strong> Di sana Umar mendengar bacaan Al-Quran surat Thaha. Hatinya tersentuh dan air matanya mengalir.</p>
+        <p class="mt-3"><strong>Masuk Islam:</strong> Umar langsung menemui Rasulullah dan menyatakan syahadat. Kaum muslimin bertakbir hingga terdengar ke seluruh penjuru Mekkah.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Hidayah adalah milik Allah. Musuh terbesar pun bisa menjadi pembela agama jika Allah berkehendak.</p>`
+      },
+      {
+        title: "Bilal bin Rabah - Muadzin Pertama",
+        icon: "🌅",
+        category: "Sahabat",
+        summary: "Budak yang tersiksa namun tetap teguh pada keimanannya",
+        content: `<p><strong>Bilal bin Rabah</strong> adalah budak dari Habasyah (Ethiopia) yang masuk Islam dan mengalami penyiksaan luar biasa.</p>
+        <p class="mt-3"><strong>Penyiksaan:</strong> Tuannya, Umayyah bin Khalaf, menyiksa Bilal dengan ditindih batu besar di bawah terik matahari. Namun Bilal tetap mengucapkan "Ahad, Ahad" (Allah Maha Esa).</p>
+        <p class="mt-3"><strong>Dibebaskan Abu Bakar:</strong> Abu Bakar Ash-Shiddiq membeli dan memerdekakan Bilal dengan harga mahal.</p>
+        <p class="mt-3"><strong>Muadzin Pertama:</strong> Rasulullah memilih Bilal sebagai muadzin pertama karena suaranya yang merdu. Beliau selalu mengumandangkan adzan untuk shalat.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Keimanan tidak mengenal status sosial. Orang yang paling mulia adalah yang paling bertakwa.</p>`
+      },
+      {
+        title: "Khadijah - Wanita Pertama Beriman",
+        icon: "💎",
+        category: "Sahabat",
+        summary: "Istri setia Rasulullah yang menjadi orang pertama beriman",
+        content: `<p><strong>Khadijah binti Khuwailid</strong> adalah istri pertama Rasulullah SAW dan orang pertama yang beriman kepada kenabian beliau.</p>
+        <p class="mt-3"><strong>Wanita Mulia:</strong> Khadijah adalah wanita kaya, cerdas, dan terhormat di Mekkah. Beliau menikah dengan Muhammad sebelum kenabian.</p>
+        <p class="mt-3"><strong>Orang Pertama Beriman:</strong> Ketika Rasulullah menerima wahyu pertama dan ketakutan, Khadijah menenangkan dan mempercayai beliau sepenuhnya.</p>
+        <p class="mt-3"><strong>Pengorbanan:</strong> Khadijah menginfakkan seluruh hartanya untuk perjuangan Islam. Beliau mendampingi Rasulullah di masa-masa tersulit.</p>
+        <p class="mt-3"><strong>Cinta Rasulullah:</strong> Rasulullah sangat mencintai Khadijah. Bahkan setelah wafat, beliau selalu mengingat dan mendoakannya.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Dukungan keluarga sangat penting dalam perjuangan. Wanita memiliki peran besar dalam kejayaan Islam.</p>`
+      },
+      {
+        title: "Kisah Uwais Al-Qarni",
+        icon: "👨‍👦",
+        category: "Tabi'in",
+        summary: "Pemuda berbakti yang dipuji Rasulullah meskipun tidak pernah bertemu",
+        content: `<p><strong>Uwais Al-Qarni</strong> adalah seorang tabi'in dari Yaman yang dipuji langsung oleh Rasulullah SAW meskipun mereka tidak pernah bertemu.</p>
+        <p class="mt-3"><strong>Berbakti kepada Ibu:</strong> Uwais tidak bisa menemui Rasulullah karena harus merawat ibunya yang sudah tua dan sakit. Beliau memilih berbakti kepada ibu daripada kepentingan pribadinya.</p>
+        <p class="mt-3"><strong>Pujian Rasulullah:</strong> Rasulullah bersabda: "Sebaik-baik tabi'in adalah seorang laki-laki bernama Uwais. Dia mempunyai ibu (yang dia rawat). Dahulu dia terkena penyakit belang, lalu sembuh kecuali sebesar dirham."</p>
+        <p class="mt-3"><strong>Doa yang Mustajab:</strong> Rasulullah berpesan kepada Umar: "Jika engkau bertemu dengannya, mintalah dia mendoakan untukmu."</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Berbakti kepada orangtua adalah ibadah yang sangat mulia. Kemuliaan tidak harus terlihat oleh banyak orang.</p>`
+      },
+      {
+        title: "Kisah Tsa'labah - Bahaya Cinta Dunia",
+        icon: "💰",
+        category: "Sahabat",
+        summary: "Sahabat yang doanya dikabulkan namun kemudian terjerumus",
+        content: `<p><strong>Tsa'labah bin Hathib</strong> adalah seorang sahabat yang kisahnya menjadi pelajaran tentang bahaya cinta dunia.</p>
+        <p class="mt-3"><strong>Permohonan:</strong> Tsa'labah memohon kepada Rasulullah agar didoakan supaya diberi harta yang banyak. Rasulullah menasihati: "Sedikit harta yang engkau syukuri lebih baik dari banyak harta yang tidak mampu engkau syukuri."</p>
+        <p class="mt-3"><strong>Doa Dikabulkan:</strong> Setelah berkali-kali memohon, Rasulullah mendoakannya. Allah mengabulkan dan Tsa'labah menjadi sangat kaya.</p>
+        <p class="mt-3"><strong>Terlena:</strong> Karena sibuk mengurus harta, Tsa'labah mulai jarang shalat berjamaah. Ketika diminta zakat, dia enggan membayar.</p>
+        <p class="mt-3"><strong>Penyesalan:</strong> Turunlah ayat tentang orang munafik. Tsa'labah menyesal dan ingin membayar zakat, namun tidak diterima. Beliau menyesal hingga akhir hayat.</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Harta adalah ujian. Jangan sampai cinta dunia mengalahkan cinta kepada Allah.</p>`
+      },
+      {
+        title: "Imam Syafi'i - Pencari Ilmu",
+        icon: "📚",
+        category: "Ulama",
+        summary: "Ulama besar yang rela menempuh perjalanan jauh demi ilmu",
+        content: `<p><strong>Imam Syafi'i</strong> (150-204 H) adalah salah satu imam madzhab yang sangat mencintai ilmu.</p>
+        <p class="mt-3"><strong>Hafal Quran Usia 7 Tahun:</strong> Imam Syafi'i sudah menghafal Al-Quran ketika berusia 7 tahun dan hafal kitab Al-Muwaththa' karya Imam Malik di usia 10 tahun.</p>
+        <p class="mt-3"><strong>Perjalanan Mencari Ilmu:</strong> Beliau rela berjalan kaki dari Mekkah ke Madinah untuk berguru kepada Imam Malik, lalu ke Iraq untuk belajar kepada murid-murid Imam Abu Hanifah.</p>
+        <p class="mt-3"><strong>Kecerdasan:</strong> Imam Syafi'i terkenal sangat cerdas. Beliau mampu menggabungkan ilmu ahli hadis dan ahli ra'yi (akal).</p>
+        <p class="mt-3"><strong>Pelajaran:</strong> Ilmu adalah harta yang paling berharga. Tidak ada pengorbanan yang terlalu besar untuk mendapatkannya.</p>`
+      }
+    ];
+
+    // Default Config
+    const defaultConfig = {
+      school_name: "SDN Kebonagung 1 Sukodono",
+      welcome_text: "Selamat Datang di Portal Pembelajaran",
+      primary_color: "#059669",
+      secondary_color: "#0d9488",
+      text_color: "#ffffff",
+      card_color: "#ffffff",
+      accent_color: "#f59e0b"
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...config, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => window.elementSdk.setConfig({ card_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => window.elementSdk.setConfig({ accent_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["school_name", config.school_name || defaultConfig.school_name],
+          ["welcome_text", config.welcome_text || defaultConfig.welcome_text]
+        ])
+      });
+    }
+
+    function updateUI() {
+      document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+      document.getElementById('welcome-text').textContent = config.welcome_text || defaultConfig.welcome_text;
+    }
+
+    // Navigation
+    function showSection(sectionId) {
+      document.querySelectorAll('section[id^="section-"]').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+      
+      // Load content if needed
+      if (sectionId === 'prophets') renderProphets();
+      if (sectionId === 'hadith') renderHadith();
+      if (sectionId === 'stories') renderStories();
+
+      // Scroll to top
+      document.getElementById('app').scrollTop = 0;
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Render Prophets
+    function renderProphets() {
+      const container = document.getElementById('prophets-list');
+      container.innerHTML = prophetsData.map((prophet, index) => `
+        <div onclick="showProphetDetail(${index})" class="card-hover bg-white rounded-xl p-4 cursor-pointer shadow-lg flex items-center gap-4">
+          <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
+            <span class="text-2xl">${prophet.icon}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-gray-800 truncate">${prophet.name}</h3>
+            <p class="text-sm text-gray-500 truncate">${prophet.title}</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      `).join('');
+    }
+
+    function showProphetDetail(index) {
+      const prophet = prophetsData[index];
+      document.getElementById('prophet-name').textContent = prophet.name;
+      document.getElementById('prophet-title').textContent = prophet.title;
+      document.getElementById('prophet-content').innerHTML = prophet.story;
+      document.getElementById('prophet-detail').classList.remove('hidden');
+    }
+
+    function closeProphetDetail() {
+      document.getElementById('prophet-detail').classList.add('hidden');
+    }
+
+    // Render Hadith
+    function renderHadith() {
+      const container = document.getElementById('hadith-list');
+      container.innerHTML = hadithData.map((hadith, index) => `
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg">
+          <div class="bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white font-bold">${hadith.number}</span>
+              <h3 class="text-lg font-bold text-white">${hadith.title}</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="font-amiri text-2xl text-gray-800 text-right leading-relaxed mb-4">${hadith.arabic}</p>
+            <p class="text-emerald-700 italic mb-3">"${hadith.latin}"</p>
+            <p class="text-gray-700 mb-4"><strong>Artinya:</strong> ${hadith.meaning}</p>
+            <div class="bg-emerald-50 rounded-lg p-4 border-l-4 border-emerald-500">
+              <p class="text-sm text-emerald-800"><strong>💡 Pelajaran:</strong> ${hadith.lesson}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Stories
+    function renderStories() {
+      const container = document.getElementById('stories-list');
+      container.innerHTML = storiesData.map((story, index) => `
+        <div onclick="showStoryDetail(${index})" class="card-hover bg-white rounded-xl p-6 cursor-pointer shadow-lg">
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
+              <span class="text-2xl">${story.icon}</span>
+            </div>
+            <div class="flex-1">
+              <span class="inline-block px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded-full mb-2">${story.category}</span>
+              <h3 class="font-bold text-gray-800 mb-2">${story.title}</h3>
+              <p class="text-sm text-gray-600">${story.summary}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end mt-4 text-purple-600 font-medium text-sm">
+            <span>Baca Selengkapnya</span>
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showStoryDetail(index) {
+      const story = storiesData[index];
+      document.getElementById('story-title').textContent = story.title;
+      document.getElementById('story-content').innerHTML = story.content;
+      document.getElementById('story-detail').classList.remove('hidden');
+    }
+
+    function closeStoryDetail() {
+      document.getElementById('story-detail').classList.add('hidden');
+    }
+
+    // Close modals on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProphetDetail();
+        closeStoryDetail();
+      }
+    });
+
+    // Initialize
+    updateUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d428b9fb497eb6c',t:'MTc3MjE0MTQ0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

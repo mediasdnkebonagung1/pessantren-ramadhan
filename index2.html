@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Materi SDN Kebonagung 1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    
+    .subject-card {
+      transition: all 0.3s ease;
+    }
+    
+    .subject-card:hover {
+      transform: translateY(-4px);
+    }
+    
+    .bounce-in {
+      animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    
+    .fade-up {
+      animation: fadeUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .stagger-6 { animation-delay: 0.6s; }
+    
+    .pattern-dots {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full overflow-auto gradient-bg pattern-dots"><!-- Header -->
+   <header class="py-6 px-4 text-center text-white">
+    <div class="bounce-in">
+     <div class="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-full mb-4 backdrop-blur-sm"><span class="text-4xl">🏫</span>
+     </div>
+     <h1 id="school-name" class="text-3xl md:text-4xl font-extrabold drop-shadow-lg">SDN Kebonagung 1</h1>
+     <p id="welcome-text" class="text-lg md:text-xl mt-2 text-white/90 font-semibold">Selamat Datang di Portal Pembelajaran</p>
+    </div>
+   </header><!-- Main Content -->
+   <main class="max-w-6xl mx-auto px-4 pb-8"><!-- Class Selection -->
+    <div id="class-selection" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8"><!-- Kelas 1 -->
+     <div class="card-hover fade-up stagger-1 glass-card rounded-3xl p-6 cursor-pointer border-4 border-yellow-400 shadow-xl" onclick="showClass(1)">
+      <div class="text-center">
+       <div class="w-24 h-24 mx-auto bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mb-4 shadow-lg"><span class="text-5xl">1️⃣</span>
+       </div>
+       <a href="index3.html"
+       <h2 class="text-2xl font-bold text-gray-800 mb-2">Kelas 1</h2>
+       <p class="text-gray-600 text-sm">Materi dasar untuk siswa kelas 1</p>
+       <div class="mt-4 inline-flex items-center text-yellow-600 font-semibold"><span>Lihat Materi</span> <i data-lucide="chevron-right" class="w-5 h-5 ml-1"></i>
+       </div>
+      </div>
+     </div><!-- Kelas 2 -->
+     <a href="index4.html"
+     <div class="card-hover fade-up stagger-2 glass-card rounded-3xl p-6 cursor-pointer border-4 border-green-400 shadow-xl" onclick="showClass(2)">
+      <div class="text-center">
+       <div class="w-24 h-24 mx-auto bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mb-4 shadow-lg"><span class="text-5xl">2️⃣</span>
+       </div>
+       <h2 class="text-2xl font-bold text-gray-800 mb-2">Kelas 2</h2>
+       <p class="text-gray-600 text-sm">Materi lanjutan untuk siswa kelas 2</p>
+       <div class="mt-4 inline-flex items-center text-green-600 font-semibold"><span>Lihat Materi</span> <i data-lucide="chevron-right" class="w-5 h-5 ml-1"></i>
+       </div>
+      </div>
+     </div><!-- Kelas 3 -->
+     <a href="index5.html"
+     <div class="card-hover fade-up stagger-3 glass-card rounded-3xl p-6 cursor-pointer border-4 border-blue-400 shadow-xl" onclick="showClass(3)">
+      <div class="text-center">
+       <div class="w-24 h-24 mx-auto bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center mb-4 shadow-lg"><span class="text-5xl">3️⃣</span>
+       </div>
+       <h2 class="text-2xl font-bold text-gray-800 mb-2">Kelas 3</h2>
+       <p class="text-gray-600 text-sm">Materi pengembangan untuk siswa kelas 3</p>
+       <div class="mt-4 inline-flex items-center text-blue-600 font-semibold"><span>Lihat Materi</span> <i data-lucide="chevron-right" class="w-5 h-5 ml-1"></i>
+       </div>
+      </div>
+     </div>
+   
+   </main><!-- Footer -->
+   <footer class="py-6 text-center text-white/80">
+    <p class="text-sm">© 2024 SDN Kebonagung 1 - Portal Pembelajaran Digital</p>
+    <p class="text-xs mt-1">🎓 Belajar dengan Gembira, Raih Prestasi Gemilang! 🌟</p>
+   </footer>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      school_name: 'SDN Kebonagung 1',
+      welcome_text: 'Selamat Datang di Portal Pembelajaran',
+      primary_color: '#667eea',
+      secondary_color: '#f093fb',
+      text_color: '#1f2937',
+      card_color: '#ffffff',
+      accent_color: '#764ba2'
+    };
+
+
+    const classColors = {
+      1: { gradient: 'from-yellow-400 to-orange-500', border: 'border-yellow-400', text: 'text-yellow-600' },
+      2: { gradient: 'from-green-400 to-emerald-500', border: 'border-green-400', text: 'text-green-600' },
+      3: { gradient: 'from-blue-400 to-indigo-500', border: 'border-blue-400', text: 'text-blue-600' }
+    };
+
+    function showClass(classNum) {
+      currentClass = classNum;
+      document.getElementById('class-selection').classList.add('hidden');
+      document.getElementById('subject-view').classList.remove('hidden');
+      document.getElementById('material-view').classList.add('hidden');
+
+      const colors = classColors[classNum];
+      document.getElementById('class-icon').className = `w-16 h-16 bg-gradient-to-br ${colors.gradient} rounded-full flex items-center justify-center shadow-lg`;
+      document.getElementById('class-icon').innerHTML = `<span class="text-3xl text-white font-bold">${classNum}</span>`;
+      document.getElementById('class-title').textContent = `Kelas ${classNum}`;
+
+      renderSubjects(classNum);
+      lucide.createIcons();
+    }
+
+    function renderSubjects(classNum) {
+      const grid = document.getElementById('subjects-grid');
+      const classSubjects = subjects[classNum];
+      
+      grid.innerHTML = classSubjects.map((subject, index) => `
+        <div class="subject-card glass-card rounded-2xl p-4 cursor-pointer shadow-lg hover:shadow-xl fade-up stagger-${index + 1}" onclick="showMaterials('${subject.id}')">
+          <div class="text-center">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-br ${subject.color} rounded-2xl flex items-center justify-center mb-3 shadow-md">
+              <span class="text-3xl">${subject.emoji}</span>
+            </div>
+            <h3 class="font-bold text-gray-800 text-sm">${subject.name}</h3>
+            <p class="text-xs text-gray-500 mt-1">${materials[classNum][subject.id]?.length || 0} Materi</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showMaterials(subjectId) {
+      currentSubject = subjectId;
+      document.getElementById('subject-view').classList.add('hidden');
+      document.getElementById('material-view').classList.remove('hidden');
+
+      const subject = subjects[currentClass].find(s => s.id === subjectId);
+      document.getElementById('subject-icon').className = `w-16 h-16 bg-gradient-to-br ${subject.color} rounded-2xl flex items-center justify-center shadow-lg text-3xl`;
+      document.getElementById('subject-icon').textContent = subject.emoji;
+      document.getElementById('subject-title').textContent = subject.name;
+      document.getElementById('subject-class').textContent = `Kelas ${currentClass}`;
+
+      renderMaterials(currentClass, subjectId);
+      lucide.createIcons();
+    }
+
+
+    function closeModal() {
+      const modal = document.getElementById('material-modal');
+      if (modal) modal.remove();
+    }
+
+    function goBack() {
+      currentClass = null;
+      document.getElementById('class-selection').classList.remove('hidden');
+      document.getElementById('subject-view').classList.add('hidden');
+      document.getElementById('material-view').classList.add('hidden');
+    }
+
+    function goBackToSubjects() {
+      currentSubject = null;
+      document.getElementById('subject-view').classList.remove('hidden');
+      document.getElementById('material-view').classList.add('hidden');
+    }
+
+    // Element SDK Implementation
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+      document.getElementById('welcome-text').textContent = config.welcome_text || defaultConfig.welcome_text;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              cfg.secondary_color = value;
+              window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.card_color || defaultConfig.card_color,
+            set: (value) => {
+              cfg.card_color = value;
+              window.elementSdk.setConfig({ card_color: value });
+            }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              cfg.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['school_name', cfg.school_name || defaultConfig.school_name],
+        ['welcome_text', cfg.welcome_text || defaultConfig.welcome_text]
+      ]);
+    }
+
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d8e5e74a0ea6d44',t:'MTc3MjkzNjUxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
